@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="지니어스 툴즈">
+  <rect width="64" height="64" rx="15" fill="#0d6b52"/>
+  <g fill="none" stroke="#ffffff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15 23l7.5 20L32 25l9.5 18L49 23"/>
+    <path d="M18.5 35.5h27"/>
+  </g>
+</svg>

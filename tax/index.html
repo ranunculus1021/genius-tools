@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.3% 프리랜서·알바·과외 세금 환급 계산기 (2026) — 지니어스 툴즈</title>
+<meta name="description" content="연 수입과 업종별 단순경비율로 5월 종합소득세를 계산해, 미리 뗀 3.3% 원천징수 대비 환급액 또는 추가납부액을 확인합니다. 건강보험 피부양자 소득 기준(연 2,000만 원, 사업소득 500만 원)도 함께 점검합니다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://ranunculus1021.github.io/genius-tools/tax/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="지니어스 툴즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="3.3% 프리랜서·알바·과외 세금 환급 계산기 (2026)">
+<meta property="og:description" content="과외·알바·프리랜서 수입에서 뗀 3.3%, 5월에 얼마나 돌아올까요. 업종별 단순경비율과 피부양자 기준까지 한 번에 계산합니다.">
+<meta property="og:url" content="https://ranunculus1021.github.io/genius-tools/tax/">
+<meta property="og:image" content="https://ranunculus1021.github.io/genius-tools/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111312" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9183541622878863" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "3.3% 프리랜서·알바·과외 세금 환급 계산기",
+  "url": "https://ranunculus1021.github.io/genius-tools/tax/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko-KR",
+  "description": "인적용역 사업소득의 단순경비율과 종합소득세를 계산해 3.3% 원천징수 대비 환급·추가납부액을 보여주고, 건강보험 피부양자 요건을 점검합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Person", "name": "지니어스 픽 운영자", "url": "https://geniuspick.tistory.com" }
+}
+</script>
+</head>
+<body data-page="tax">
+<a class="skip" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l3.2 10L12 7l4.8 10L20 7"/><path d="M5.4 13.2h13.2"/></svg></span>
+      지니어스 툴즈
+    </a>
+    <nav class="site-nav" aria-label="계산기 목록">
+      <a href="../rent/">자취방</a>
+      <a href="../tax/" aria-current="page">프리랜서 세금</a>
+      <a href="../price/">최저가</a>
+      <a href="../card/">연말정산</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="다크 모드 전환" aria-pressed="false">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="위치"><a href="../">지니어스 툴즈</a><span>/</span>3.3% 프리랜서 세금</nav>
+    <div class="tool-head">
+      <div class="eyebrow"><span class="dot"></span>사업소득 · 종합소득세</div>
+      <h1>3.3% 프리랜서·알바·과외 세금 계산기</h1>
+      <p class="lead">과외비·강의료·외주비를 받을 때 떼인 3.3%는 세금을 다 낸 것이 아니라 미리 낸 것입니다. 5월 종합소득세를 계산해 얼마가 돌아오는지, 혹은 더 내야 하는지 확인하세요.</p>
+      <div class="meta"><span>기준 2026년 12월</span><span>2025년 귀속 단순경비율</span><span>건강보험 피부양자 점검</span></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="calc" data-calc>
+      <form class="panel" autocomplete="off">
+        <div class="panel-title">
+          <h2>수입과 업종 입력</h2>
+          <span class="hint">입력하면 바로 계산됩니다</span>
+        </div>
+
+        <div class="field full" style="margin-bottom: 14px;">
+          <label>수입 입력 방식</label>
+          <div class="seg" role="radiogroup" aria-label="수입 입력 방식">
+            <label><input type="radio" name="t-mode" value="year" data-param="mode" data-default="true" checked><span>연 수입</span></label>
+            <label><input type="radio" name="t-mode" value="month" data-param="mode"><span>월 수입</span></label>
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field full">
+            <label for="t-income">수입 금액 <span class="sub">세전, 원천징수 전</span></label>
+            <div class="input-shell"><input id="t-income" type="text" inputmode="numeric" data-money data-param="income" data-default="12000000" value="12,000,000"><span class="unit" id="t-income-unit">원 / 년</span></div>
+          </div>
+          <div class="field full">
+            <label for="t-industry">업종 <span class="sub">단순경비율</span></label>
+            <div class="input-shell has-caret">
+              <select id="t-industry" data-param="industry" data-default="teacher">
+                <option value="teacher">강사·과외교습 (61.7%)</option>
+                <option value="writer">작가·번역·프리랜서 (58.7%)</option>
+                <option value="dev">소프트웨어·디자인 프리랜서 (64.4%)</option>
+                <option value="delivery">배달·퀵서비스 (79.4%)</option>
+                <option value="etc">기타 자영·인적용역 (64.1%)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>3.3% 원천징수</label>
+            <div class="seg" role="radiogroup" aria-label="3.3% 원천징수 여부">
+              <label><input type="radio" name="t-withheld" value="yes" data-param="withheld" data-default="true" checked><span>떼였다</span></label>
+              <label><input type="radio" name="t-withheld" value="no" data-param="withheld"><span>안 떼였다</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="t-dependents">인원 <span class="sub">본인 포함 기본공제</span></label>
+            <div class="input-shell"><input id="t-dependents" type="text" inputmode="numeric" data-param="dependents" data-default="1" value="1"><span class="unit">명</span></div>
+          </div>
+          <div class="field full">
+            <label>사업자등록 <span class="sub">피부양자 판정에 사용</span></label>
+            <div class="seg" role="radiogroup" aria-label="사업자등록 여부">
+              <label><input type="radio" name="t-registered" value="no" data-param="registered" data-default="true" checked><span>없음</span></label>
+              <label><input type="radio" name="t-registered" value="yes" data-param="registered"><span>있음</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-actions">
+          <button type="button" class="btn primary" data-share>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg>
+            결과 링크 복사
+          </button>
+          <button type="button" class="btn" data-reset>초기화</button>
+        </div>
+        <p class="form-note">부양가족이 없으면 인원은 1명(본인)입니다. 3.3%를 떼지 않은 소득은 5월에 직접 신고·납부합니다.</p>
+      </form>
+
+      <div class="result">
+        <div class="result-card">
+          <div class="result-hero">
+            <div class="label"><span id="t-diff-label">5월에 돌려받을 세금</span></div>
+            <div class="value pos" id="t-diff">—<small>원</small></div>
+            <p class="caption" id="t-diff-caption">원천징수 3.3%와 실제 종합소득세의 차이입니다.</p>
+          </div>
+          <div class="rows">
+            <div class="row"><span class="k">연 수입</span><span class="v" id="t-gross">—</span></div>
+            <div class="row"><span class="k">필요경비 <em id="t-expense-rate">—</em></span><span class="v" id="t-expense">—</span></div>
+            <div class="row"><span class="k">사업소득금액</span><span class="v" id="t-biz">—</span></div>
+            <div class="row"><span class="k">기본공제</span><span class="v" id="t-deduction">—</span></div>
+            <div class="row"><span class="k">과세표준</span><span class="v" id="t-taxbase">—</span></div>
+            <div class="row"><span class="k">산출세액</span><span class="v" id="t-tax">—</span></div>
+            <div class="row"><span class="k">표준세액공제</span><span class="v" id="t-std">—</span></div>
+            <div class="row"><span class="k">지방소득세 <em>10%</em></span><span class="v" id="t-local">—</span></div>
+            <div class="row"><span class="k">결정세액</span><span class="v" id="t-total">—</span></div>
+            <div class="row total"><span class="k">기납부 3.3%</span><span class="v" id="t-paid">—</span></div>
+          </div>
+          <div class="notice" id="t-note" style="margin-top: 14px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><div>업종에 맞는 단순경비율을 적용해 추계신고를 가정합니다.</div></div>
+        </div>
+
+        <div class="result-card">
+          <div class="result-hero">
+            <div class="label"><span>건강보험 피부양자</span><span class="tag" id="t-health-tag">—</span></div>
+            <div class="value" id="t-health-income" style="font-size: 26px;">—<small>사업소득</small></div>
+            <p class="caption" id="t-health-reason">소득·사업소득 요건을 확인합니다.</p>
+          </div>
+          <div class="rows">
+            <div class="row"><span class="k">합산소득 기준 <em>이하</em></span><span class="v">2,000만 원</span></div>
+            <div class="row"><span class="k">사업소득 기준 <em>사업자등록 없음</em></span><span class="v">500만 원</span></div>
+            <div class="row"><span class="k">재산 기준 <em>과세표준</em></span><span class="v">5.4억 원</span></div>
+            <div class="row"><span class="k">실효세율</span><span class="v" id="t-effective">—</span></div>
+            <div class="row"><span class="k">한계세율</span><span class="v" id="t-marginal">—</span></div>
+            <div class="row"><span class="k">업종코드</span><span class="v" id="t-industry-code">—</span></div>
+          </div>
+        </div>
+
+        <!-- AdSense 광고 슬롯: 사이트 승인 후 이 위치에 반응형 디스플레이 광고를 넣습니다.
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9183541622878863" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        -->
+        <p class="result-foot">계산은 단순경비율 추계신고를 가정합니다. 실제 세액은 장부신고, 소득공제·세액공제, 다른 소득과의 합산에 따라 달라집니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap guide">
+    <div class="guide-inner">
+      <aside class="toc" aria-label="목차">
+        <div class="toc-title">이 글의 순서</div>
+        <ol>
+          <li><a href="#withholding">3.3%는 미리 낸 세금</a></li>
+          <li><a href="#order">5월 계산 순서</a></li>
+          <li><a href="#expense">업종별 단순경비율</a></li>
+          <li><a href="#example">환급과 추가납부</a></li>
+          <li><a href="#health">피부양자 경계선</a></li>
+          <li><a href="#miss">놓치기 쉬운 것</a></li>
+        </ol>
+      </aside>
+
+      <article class="article">
+        <h2 id="withholding">3.3%는 세금이 아니라 ‘미리 낸 세금’</h2>
+        <p>과외비 100만 원을 받을 때 통장에 96만 7,000원이 들어옵니다. 나머지 3만 3,000원은 소득세 3%와 지방소득세 0.3%로 미리 떼인 돈입니다. 이걸 두고 ‘세금을 다 냈다’고 생각하기 쉽지만, 정산은 5월에 따로 합니다. 1년 동안 번 돈을 합쳐 실제 세금을 계산하고, 이미 낸 3.3%와 비교하는 절차가 종합소득세 신고입니다.</p>
+        <p>그래서 3.3%를 떼인 사람은 대개 5월에 <strong>환급</strong>을 받습니다. 3.3%는 소득 구간과 상관없이 일률적으로 떼는 ‘가납’ 성격이 강하고, 실제 세율은 과세표준이 낮은 구간에서 6%부터 시작하기 때문입니다. 반대로 수입이 커서 과세표준이 15%·24% 구간으로 올라가면 3.3%보다 실제 세금이 커져 추가로 낼 수도 있습니다.</p>
+        <div class="callout">
+          <span class="t">지급하는 쪽이 하는 일</span>
+          <p>3.3%를 떼는 것은 돈을 주는 회사·학원·플랫폼의 의무입니다. 그쪽에서 원천징수 신고를 했다면 내 소득 기록이 남아 있고, 5월에 홈택스에서 조회할 수 있습니다. 신고가 누락됐다면 내가 직접 수입을 신고해야 합니다.</p>
+        </div>
+
+        <h2 id="order">5월 계산 순서</h2>
+        <p>종합소득세는 다음 순서로 계산됩니다. 이 계산기도 같은 순서를 따릅니다.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>단계</th><th>내용</th><th class="num">이 계산기</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>연 수입 합계</td><td class="num">입력값</td></tr>
+              <tr><td>2</td><td>필요경비 차감 (단순경비율)</td><td class="num">자동</td></tr>
+              <tr><td>3</td><td>사업소득금액 = 수입 − 경비</td><td class="num">자동</td></tr>
+              <tr><td>4</td><td>소득공제 (기본공제 150만 원 × 인원)</td><td class="num">자동</td></tr>
+              <tr><td>5</td><td>과세표준 = 소득금액 − 소득공제</td><td class="num">자동</td></tr>
+              <tr><td>6</td><td>산출세액 (6~45% 누진세율)</td><td class="num">자동</td></tr>
+              <tr><td>7</td><td>세액공제 (표준세액공제 7만 원)</td><td class="num">자동</td></tr>
+              <tr><td>8</td><td>지방소득세 = 소득세 × 10%</td><td class="num">자동</td></tr>
+              <tr><td>9</td><td>기납부 3.3%와 비교</td><td class="num">자동</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>실제 신고에서는 국민연금·건강보험료, 노란우산공제, 연금저축·IRP 납입액, 기부금, 의료비 같은 공제가 더해집니다. 그것까지 반영하면 환급액은 여기 계산보다 커지는 경우가 많습니다. 반대로 다른 근로소득이나 이자·배당소득이 있으면 합산되어 세금이 늘 수 있습니다.</p>
+
+        <h2 id="expense">업종별 단순경비율</h2>
+        <p>프리랜서·과외·알바 소득은 대부분 ‘인적용역 사업소득’으로 분류됩니다. 장부를 만들지 않고 추계로 신고할 때는 국세청이 고시한 단순경비율을 적용해 필요경비를 인정받습니다. 업종마다 비율이 다르고, 같은 업종이라도 수입 규모에 따라 적용 방식이 달라집니다.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>업종</th><th>업종코드</th><th class="num">기본율</th><th class="num">4,000만 원 초과분</th></tr></thead>
+            <tbody>
+              <tr><td>학원강사·강사·과외교습자</td><td>940903</td><td class="num">61.7%</td><td class="num">46.4%</td></tr>
+              <tr><td>작가·번역 등</td><td>940100</td><td class="num">58.7%</td><td class="num">42.2%</td></tr>
+              <tr><td>소프트웨어 프리랜서</td><td>940926</td><td class="num">64.4%</td><td class="num">50.2%</td></tr>
+              <tr><td>퀵서비스 배달원</td><td>940918</td><td class="num">79.4%</td><td class="num">71.2%</td></tr>
+              <tr><td>기타 자영업·인적용역</td><td>940909</td><td class="num">64.1%</td><td class="num">49.7%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="src">출처: 국세청 2025년 귀속 경비율 고시(국세청고시 제2026-14호). 인적용역(940xxx)은 수입 4,000만 원 이하분에 기본율, 초과분에 초과율을 적용합니다.</p>
+        <p>예를 들어 강사·과외 소득이 연 4,500만 원이면 경비는 4,000만 원 × 61.7% + 500만 원 × 46.4%로 계산합니다. 4,000만 원을 넘는 순간부터 경비율이 뚝 떨어지기 때문에, 수입이 늘수록 실효 경비율은 낮아집니다.</p>
+        <h3>단순경비율을 쓸 수 있는 조건</h3>
+        <p>아무나 단순경비율로 신고할 수 있는 것은 아닙니다. 직전 연도 수입이 3,600만 원 미만이고 해당 연도 수입이 7,500만 원 미만이어야 합니다. 새로 사업을 시작한 해에는 해당 연도 요건만 봅니다. 이 범위를 넘으면 기준경비율이나 장부신고(간편장부·복식부기)로 가야 합니다. 계산기에서 연 수입 7,500만 원 이상을 넣으면 경고가 뜨는 이유입니다.</p>
+        <h3>장부신고가 유리한 경우</h3>
+        <p>실제로 쓴 경비(교재비, 기자재, 통신비, 차량 유지비, 사무실 임차료 등)가 단순경비율보다 많다면 장부신고가 유리합니다. 반대로 경비 증빙이 거의 없다면 단순경비율이 낫습니다. 두 방식을 대략 비교해 보고, 차이가 크면 세무사 상담을 권합니다.</p>
+
+        <!-- AdSense 광고 슬롯: 본문 중간.
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9183541622878863" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        -->
+
+        <h2 id="example">환급과 추가납부, 숫자로 보기</h2>
+        <h3>연 1,200만 원 과외 — 약 27만 원 환급</h3>
+        <p>강사·과외(61.7%)로 연 1,200만 원을 벌었다면 필요경비는 740만 4,000원, 사업소득금액은 459만 6,000원입니다. 본인 기본공제 150만 원을 빼면 과세표준 309만 6,000원, 6% 세율로 산출세액 18만 5,760원입니다. 표준세액공제 7만 원을 빼고 지방소득세 1만 1,580원을 더하면 결정세액은 약 12만 7,000원. 미리 낸 3.3%가 39만 6,000원이므로 <strong>약 26만 9,000원을 돌려받습니다.</strong></p>
+        <h3>연 4,500만 원 강의 — 약 22만 원 환급</h3>
+        <p>경비는 4,000만 원 × 61.7% + 500만 원 × 46.4% = 2,700만 원. 사업소득금액 1,800만 원에서 기본공제 150만 원을 빼면 과세표준 1,650만 원입니다. 산출세액은 1,400만 원 × 6% + 250만 원 × 15% = 121만 5,000원, 표준세액공제와 지방소득세를 반영하면 약 126만 원. 기납부 148만 5,000원보다 적어 <strong>약 22만 5,000원이 환급</strong>됩니다.</p>
+        <h3>연 6,000만 원 — 약 60만 원 추가납부</h3>
+        <p>경비 3,396만 원, 사업소득금액 2,604만 원, 과세표준 2,454만 원이면 산출세액은 242만 원 수준입니다. 표준세액공제와 지방소득세를 반영한 결정세액은 약 259만 원인데, 기납부 3.3%는 198만 원뿐입니다. 이때는 <strong>약 60만 원을 더 내야 합니다.</strong> 수입이 커질수록 3.3%와 실제 세율의 간격이 벌어지기 때문입니다.</p>
+        <div class="callout">
+          <span class="t">추가납부가 무섭다면</span>
+          <p>5월에 목돈이 나가지 않도록, 수입의 3~5%를 따로 모아 두는 방법이 있습니다. 연금저축·IRP에 납입하면 세액공제로 세금을 줄이면서 노후 자금도 쌓입니다. 다만 중도 인출이 어렵고, 소득·납입 한도가 정해져 있으니 여유 자금으로만 넣으세요.</p>
+        </div>
+
+        <h2 id="health">건강보험 피부양자 경계선</h2>
+        <p>부모님 건강보험에 피부양자로 올라가 있는 학생·청년에게 3.3% 소득은 세금보다 무서운 변수가 될 수 있습니다. 피부양자 자격은 소득과 재산을 함께 봅니다.</p>
+        <ul>
+          <li><strong>합산소득 연 2,000만 원 이하.</strong> 이자·배당·사업·근로·연금·기타소득을 모두 더한 금액입니다.</li>
+          <li><strong>사업소득이 없을 것.</strong> 사업자등록이 없으면 사업소득 500만 원까지는 없는 것으로 봅니다. 사업자등록이 있으면 사업소득이 조금이라도 있으면 원칙적으로 탈락입니다.</li>
+          <li><strong>재산세 과세표준 5.4억 원 이하.</strong> 5.4억~9억 구간이면 소득 1,000만 원 이하일 때만 인정됩니다.</li>
+        </ul>
+        <p>여기서 중요한 것은 ‘수입’이 아니라 ‘사업소득금액’을 본다는 점입니다. 연 1,200만 원을 벌어도 경비 61.7%를 빼면 사업소득금액은 459만 원이라 500만 원 아래로 들어갑니다. 반면 연 1,500만 원이면 사업소득금액이 574만 원이 되어 기준을 넘습니다. 계산기에서 사업소득금액과 판정 결과를 함께 보여 주는 이유입니다.</p>
+        <p>사업자등록을 하면 상황이 더 엄격해집니다. 사업소득이 있는 순간 피부양자 요건에서 빠질 수 있고, 지역가입자로 전환되면 소득·재산을 기준으로 보험료가 부과됩니다. 월 수입이 안정적이지 않은데 사업자등록부터 하는 것은 신중하게 결정하세요. 반대로 3.3% 원천징수만으로도 사업소득은 잡히기 때문에, 등록 여부와 별개로 소득금액이 기준을 넘으면 자격이 흔들릴 수 있습니다.</p>
+
+        <h2 id="miss">놓치기 쉬운 것</h2>
+        <h3>5월 신고 기간</h3>
+        <p>종합소득세 신고는 매년 5월 1일부터 5월 31일까지입니다. 성실신고확인 대상자는 6월 말까지입니다. 기한을 넘기면 무신고 가산세(산출세액의 20% 수준)와 납부지연 가산세가 붙습니다. 환급받을 돈이 있어도 신고하지 않으면 받을 수 없습니다.</p>
+        <h3>근로소득과 합산된다</h3>
+        <p>알바로 근로소득이 있고 과외로 사업소득이 있다면 두 소득을 합쳐 신고합니다. 근로소득만 있으면 회사가 연말정산을 해 주지만, 사업소득이 있으면 5월에 직접 종합소득세를 신고해야 합니다. 이때 근로소득에 대해 이미 낸 세금은 기납부세액으로 차감됩니다.</p>
+        <h3>원천징수영수증을 모아 두세요</h3>
+        <p>3.3%를 떼간 쪽에서 발급하는 원천징수영수증은 기납부세액을 증명하는 자료입니다. 홈택스 ‘지급명세서·원천징수영수증 조회’에서도 확인할 수 있습니다. 여러 곳에서 일했다면 모두 합산해야 실제 환급액이 나옵니다.</p>
+        <h3>업종코드를 잘못 고르면</h3>
+        <p>같은 프리랜서라도 업종코드에 따라 경비율이 달라집니다. 과외·강사는 940903, 소프트웨어 개발은 940926, 방문 학습지는 940920처럼 세부 코드가 나뉩니다. 실제 하는 일과 맞지 않는 코드로 신고하면 경비를 적게 인정받거나, 나중에 경정될 수 있습니다. 처음 신고할 때 업종코드를 확인해 두세요.</p>
+        <h3>환급금은 5월 말~6월 초</h3>
+        <p>신고 후 환급은 보통 5월 말에서 6월 초에 지정 계좌로 들어옵니다. 계좌를 잘못 적으면 지연되니 홈택스에서 환급 계좌를 미리 확인하세요. 3년이 지나면 환급금을 받을 권리가 소멸하므로, 예전 연도에 신고를 빠뜨렸다면 경정청구로 찾아야 합니다.</p>
+
+        <div class="guide-foot">
+          <p>참고: <a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1350024" target="_blank" rel="noopener">국세청 2025년 귀속 경비율 고시</a>, <a href="https://www.nhis.or.kr/nhis/policy/wbhada07400m01.do" target="_blank" rel="noopener">국민건강보험공단 피부양자 소득·재산요건</a>. 세율·경비율·피부양자 기준은 매년 바뀔 수 있습니다. 이 계산기는 참고용이며 세무 자문이 아닙니다.</p>
+        </div>
+
+        <div class="next-tools">
+          <div class="t">다음 계산</div>
+          <a href="../rent/">자취방 실부담·월세 세액공제 <span>월세 17% 돌려받기</span></a>
+          <a href="../card/">신용카드 vs 체크카드 황금비율 <span>연말정산 공제 한도</span></a>
+          <a href="../price/">쿠폰·용량당 최저가 계산기 <span>업무용 지출 비교</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../">
+          <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l3.2 10L12 7l4.8 10L20 7"/><path d="M5.4 13.2h13.2"/></svg></span>
+          지니어스 툴즈
+        </a>
+        <p>매달 반복되는 생활 계산을 30초 안에 끝내는 계산기 모음. 지니어스 픽이 직접 만들고 고칩니다.</p>
+      </div>
+      <div>
+        <div class="f-title">계산기</div>
+        <div class="f-links">
+          <a href="../rent/">자취방 실부담·월세 세액공제</a>
+          <a href="../tax/">3.3% 프리랜서 세금</a>
+          <a href="../price/">쿠폰·용량당 최저가</a>
+          <a href="../card/">신용카드 vs 체크카드</a>
+        </div>
+      </div>
+      <div>
+        <div class="f-title">채널 · 안내</div>
+        <div class="f-links">
+          <a href="https://geniuspick.tistory.com" target="_blank" rel="noopener">지니어스 픽 (티스토리)</a>
+          <a href="https://blog.naver.com/ahomeof_rosalia" target="_blank" rel="noopener">Ranunculus (네이버 블로그)</a>
+          <a href="../about/">사이트 소개</a>
+          <a href="../privacy/">개인정보처리방침</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span data-year>2026</span> 지니어스 툴즈. 계산 결과는 참고용이며 세무·법률 자문이 아닙니다.</p>
+      <p>기준: 2026년 12월 · 국세청 고시·연말정산 안내, 국민건강보험공단</p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>
