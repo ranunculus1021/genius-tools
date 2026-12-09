@@ -533,6 +533,82 @@
     return marginalRate(taxable);
   }
 
+  /* ══════════════════════════════════════════
+     5. 연말정산 예상 환급금
+     ══════════════════════════════════════════ */
+  function calcYearend() {
+    if (!$('#y-diff') || !window.GTCalc) return;
+    var r = window.GTCalc.yearend({
+      gross: num($('#y-gross')),
+      dependents: num($('#y-dependents')) || 1,
+      rent: num($('#y-rent')),
+      credit: num($('#y-credit')),
+      check: num($('#y-check')),
+      pension: num($('#y-pension')),
+      children: num($('#y-children')) || 0
+    });
+    var n = r.now, b = r.before;
+
+    setText('y-diff', won(Math.abs(r.diff)));
+    var hero = $('#y-diff');
+    hero.className = 'value ' + (r.diff > 0 ? 'pos' : (r.diff < 0 ? 'neg' : ''));
+    setText('y-diff-label', r.diff >= 0 ? '예상 환급금' : '예상 추가납부');
+
+    setText('y-gross-out', won(n.gross));
+    setText('y-earned', won(n.earnedDed));
+    setText('y-labor', won(n.laborIncome));
+    setText('y-basic', won(n.basicDed));
+    setText('y-pension-ded', won(n.pensionDed));
+    setText('y-card-ded', won(n.cardDed));
+    setText('y-card-limit', '한도 ' + won(n.cardLimit));
+    setText('y-taxbase', won(n.taxBase));
+    setText('y-calc-tax', won(n.calcTax));
+    setText('y-labor-credit', won(n.laborCredit));
+    setText('y-pension-credit', won(n.pensionCredit));
+    setText('y-pension-rate-label', (n.pensionRate * 100) + '%');
+    setText('y-rent-credit', won(n.rentCredit));
+    setText('y-rent-rate', n.rentRate > 0 && n.gross <= 80000000 ? (n.rentRate * 100) + '%' : '대상 아님');
+    setText('y-std-credit', won(n.stdCredit));
+    setText('y-credit-sum', won(n.laborCredit + n.pensionCredit + n.rentCredit + n.stdCredit));
+    setText('y-decided', won(n.decided));
+    setText('y-local', won(n.localTax));
+    setText('y-total-decided', won(n.total));
+    setText('y-withheld', won(b.total));
+    setText('y-month', won(n.total / 12));
+    setText('y-effective', pct(n.effective, 1));
+    setText('y-marginal', pct(n.marginal, 0));
+
+    var capTag = $('#y-card-tag');
+    if (capTag) {
+      var capped = n.cardDed >= n.cardLimit && n.cardLimit > 0;
+      capTag.textContent = capped ? '한도 도달' : '한도 여유';
+      capTag.className = 'tag' + (capped ? ' gray' : '');
+    }
+    var rentTag = $('#y-rent-rate');
+    if (rentTag) {
+      if (n.gross > 80000000) {
+        rentTag.textContent = '대상 아님';
+      } else if (n.rentCredit > 0) {
+        rentTag.textContent = (n.rentRate * 100) + '% 공제, 월세 ' + won(n.rentBase) + '원';
+      } else {
+        rentTag.textContent = '월세 없음';
+      }
+    }
+    var note = $('#y-note');
+    if (note) {
+      if (n.gross <= 0) {
+        note.className = 'notice';
+        note.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v5m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg><div>총급여를 넣으면 예상 환급액이 나옵니다.</div>';
+      } else if (n.gross > 80000000) {
+        note.className = 'notice warn';
+        note.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg><div>총급여 8,000만 원을 넘으면 월세 세액공제 대상이 아닙니다. 카드 공제 한도도 250만 원으로 낮아집니다.</div>';
+      } else {
+        note.className = 'notice';
+        note.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><div>간이 계산입니다. 여기 없는 공제(의료비·교육비·기부금·자녀·건강보험료)를 신청하면 실제 환급액은 더 커질 수 있습니다.</div>';
+      }
+    }
+  }
+
   /* ── 시작 ───────────────────────────────── */
   function main() {
     initTheme();
@@ -543,6 +619,7 @@
     if (page === 'tax') calc = calcTax;
     if (page === 'price') calc = calcPrice;
     if (page === 'card') calc = calcCard;
+    if (page === 'yearend') calc = calcYearend;
     if (calc) {
       readParams();
       initShare(calc);
