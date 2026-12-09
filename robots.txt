@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ranunculus1021.github.io/genius-tools/sitemap.xml
+Sitemap: https://ranunculus1021.github.io/genious-tools/sitemap.xml

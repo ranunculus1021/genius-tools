@@ -1,9 +1,9 @@
-# 지니어스 툴즈 (genius-tools)
+# 지니어스 툴즈 (genious-tools)
 
 자취·세금·쇼핑·연말정산 생활 계산기 4종을 한 사이트에 모은 정적 웹사이트입니다.
 GitHub Pages(`main` 브랜치 `/` 루트)로 배포됩니다.
 
-- 배포 주소: https://ranunculus1021.github.io/genius-tools/
+- 배포 주소: https://ranunculus1021.github.io/genious-tools/
 - 애드센스 게시자 ID: `ca-pub-9183541622878863` (`ads.txt` 포함)
 - 연동 블로그: https://geniuspick.tistory.com · https://blog.naver.com/ahomeof_rosalia
 
