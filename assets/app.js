@@ -662,6 +662,56 @@
     }
   }
 
+  /* ══════════════════════════════════════════
+     7. 구직급여(실업급여)
+     ══════════════════════════════════════════ */
+  function calcJobseek() {
+    if (!$('#j-day') || !window.GTCalc) return;
+    var modeEl = $('input[name="j-mode"]:checked');
+    var mode = modeEl ? modeEl.value : 'month';
+    var amount = num($('#j-amount'));
+    var unit = document.getElementById('j-amount-unit');
+    if (unit) unit.textContent = mode === 'day' ? '원 / 일' : '원 / 월';
+
+    var r = window.GTCalc.jobseek({
+      mode: mode,
+      amount: amount,
+      years: $('#j-years').value,
+      age: num($('#j-age')),
+      disabled: (($('input[name="j-disabled"]:checked') || {}).value) === 'yes',
+      hours: num($('#j-hours')) || 8
+    });
+
+    setText('j-day', won(r.day));
+    setText('j-base', won(r.base));
+    setText('j-raw', won(r.raw));
+    setText('j-floor', won(r.floor));
+    setText('j-cap', won(r.cap));
+    setText('j-days', r.days + '일');
+    setText('j-total', won(r.total));
+    setText('j-month', won(r.month));
+    setText('j-hours-out', r.hours + '시간');
+
+    var tag = $('#j-apply-tag');
+    if (tag) {
+      tag.textContent = r.applied === 'cap' ? '상한 적용' : (r.applied === 'floor' ? '하한 적용' : '60% 그대로');
+      tag.className = 'tag' + (r.applied === 'cap' ? ' gray' : '');
+    }
+    var note = $('#j-note');
+    if (note) {
+      if (r.applied === 'floor') {
+        note.className = 'notice';
+        note.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v5m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg><div>평균임금의 60%가 하한액보다 낮아 하한액을 적용했습니다. 2026년 하한은 최저임금 10,320원의 80%로, 8시간 기준 66,048원입니다.</div>';
+      } else if (r.applied === 'cap') {
+        note.className = 'notice';
+        note.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v5m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg><div>평균임금이 높아 1일 상한액 68,100원이 적용됐습니다. 월급이 얼마든 이 이상은 나오지 않습니다.</div>';
+      } else {
+        note.className = 'notice';
+        note.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><div>1일 평균임금의 60%가 그대로 반영됐습니다. 실제 수급 자격은 이직 사유와 피보험단위기간 180일 충족 여부로 따로 판정됩니다.</div>';
+      }
+    }
+  }
+
   /* ── 시작 ───────────────────────────────── */
   function main() {
     initTheme();
@@ -674,6 +724,7 @@
     if (page === 'card') calc = calcCard;
     if (page === 'yearend') calc = calcYearend;
     if (page === 'insurance') calc = calcInsurance;
+    if (page === 'jobseek') calc = calcJobseek;
     if (calc) {
       readParams();
       initShare(calc);

@@ -199,6 +199,41 @@
     };
   };
 
+  /* ── 구직급여 ───────────────────────────────────────────
+     기초일액의 60%, 상한 68,100원과 하한 66,048원(8시간 기준). */
+  /* 2026.1.1 이후 이직자 기준
+     출처: 고용보험법 제45조·제46조, 같은 법 시행령 제68조, 고용노동부 1350 상담 */
+  C.JOBSEEK_CAP = 68100;
+  C.JOBSEEK_BASE_CAP = 113500;
+  C.JOBSEEK_FLOOR_RATE = 0.8;
+
+  /* 고용보험법 제50조 별표 1 */
+  C.JOBSEEK_DAYS = {
+    under: { lt1: 120, '1to3': 150, '3to5': 180, '5to10': 210, gte10: 240 },
+    over: { lt1: 120, '1to3': 180, '3to5': 210, '5to10': 240, gte10: 270 }
+  };
+
+  C.jobseek = function (opts) {
+    var amount = Math.max(0, opts.amount || 0);
+    var base = opts.mode === 'day' ? Math.floor(amount) : Math.floor(amount / 30);
+    var baseCapped = Math.min(base, C.JOBSEEK_BASE_CAP);
+    var raw = Math.floor(baseCapped * 0.6);
+    var hours = clamp(Math.round(opts.hours || 8), 1, 8);
+    var floor = Math.floor(C.MIN_WAGE * C.JOBSEEK_FLOOR_RATE * hours);
+    var day = Math.min(C.JOBSEEK_CAP, Math.max(floor, raw));
+    var applied = raw >= C.JOBSEEK_CAP ? 'cap' : (raw <= floor ? 'floor' : 'normal');
+    var years = opts.years || '1to3';
+    var elderly = (opts.age || 0) >= 50 || !!opts.disabled;
+    var days = (elderly ? C.JOBSEEK_DAYS.over : C.JOBSEEK_DAYS.under)[years] || 150;
+    return {
+      base: base, baseCapped: baseCapped, hours: hours,
+      raw: raw, floor: floor, cap: C.JOBSEEK_CAP, day: day, applied: applied,
+      elderly: elderly, days: days,
+      total: day * days,
+      month: day * 30
+    };
+  };
+
   /* ── 내보내기 ─────────────────────────────────────────── */
   root.GTCalc = C;
   if (typeof module !== 'undefined' && module.exports) module.exports = C;

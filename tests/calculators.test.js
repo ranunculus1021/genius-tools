@@ -61,5 +61,26 @@ check('월 800만 건강보험', i.healthEmp, 287600);
 check('월 800만 장기요양', i.ltcEmp, 37790);
 check('월 800만 근로자 합계', i.empSum, 710410);
 
+console.log('\n[구직급여]');
+let j = C.jobseek({ mode: 'month', amount: 3000000, years: '5to10', age: 35, hours: 8 });
+check('월 300만 기초일액', j.base, 100000);
+check('월 300만 60%', j.raw, 60000);
+check('월 300만 하한 적용', j.day, 66048);
+check('월 300만 지급일수', j.days, 210);
+check('월 300만 총액', j.total, 66048 * 210);
+j = C.jobseek({ mode: 'month', amount: 4500000, years: 'gte10', age: 52, hours: 8 });
+check('월 450만 1일 상한 적용', j.day, 68100);
+check('월 450만 50세 이상 지급일수', j.days, 270);
+check('월 450만 총액', j.total, 68100 * 270);
+j = C.jobseek({ mode: 'month', amount: 1500000, years: '1to3', age: 28, hours: 4 });
+check('월 150만 4시간 하한', j.floor, 33024);
+check('월 150만 4시간 1일액', j.day, 33024);
+check('월 150만 지급일수', j.days, 150);
+j = C.jobseek({ mode: 'day', amount: 112000, years: 'lt1', age: 45, hours: 8 });
+check('1일 112,000 직접 입력 60%', j.day, 67200);
+check('1일 112,000 범위 안', j.applied === 'normal' ? 1 : 0, 1);
+j = C.jobseek({ mode: 'day', amount: 80000, years: 'lt1', age: 45, hours: 8 });
+check('1일 8만은 하한 적용', j.day, 66048);
+
 console.log(`\n통과 ${pass} · 실패 ${fail}`);
 process.exit(fail ? 1 : 0);
