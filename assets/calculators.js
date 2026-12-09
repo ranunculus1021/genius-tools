@@ -145,6 +145,60 @@
     return { now: now, before: before, diff: diff, refund: diff > 0 };
   };
 
+  /* ── 4대보험 ────────────────────────────────────────────
+     건강보험 7.19%, 장기요양 0.9448%, 고용보험 근로자 0.9%. */
+  /* 건강보험료율 7.19%, 장기요양보험료율 0.9448%(건강보험료의 13.14%)
+     출처: 보건복지부 2025.8.28 결정, 2026.1.1 적용 / 2025.11.4 장기요양위원회 */
+  C.HEALTH_RATE = 0.0719;
+  C.LTC_RATIO = 0.1314;
+
+  /* 고용보험 실업급여 1.8%(근로자 0.9%), 고용안정·직업능력개발 0.25%(150인 미만 사업주)
+     출처: 고용노동부 「고용보험 안내」 2026년 2월 기준 */
+  C.EI_HALF = 0.009;
+  C.EI_STABILITY = 0.0025;
+
+  C.insurance = function (opts) {
+    var monthly = Math.max(0, opts.monthly || 0);
+    var base = clamp(Math.floor(monthly / 1000) * 1000, C.PENSION_MIN, C.PENSION_MAX);
+
+    var pensionEmp = floor10(base * C.PENSION_HALF);
+    var pensionEmpr = floor10(base * C.PENSION_HALF);
+
+    var healthTotal = floor10(monthly * C.HEALTH_RATE);
+    var healthEmp = floor10(healthTotal / 2);
+    var healthEmpr = healthTotal - healthEmp;
+
+    var ltcEmp = floor10(healthEmp * C.LTC_RATIO);
+    var ltcEmpr = floor10(healthEmpr * C.LTC_RATIO);
+
+    var eiEmp = floor10(monthly * C.EI_HALF);
+    var eiEmpr = floor10(monthly * C.EI_HALF) + floor10(monthly * C.EI_STABILITY);
+
+    var empSum = pensionEmp + healthEmp + ltcEmp + eiEmp;
+    var emprSum = pensionEmpr + healthEmpr + ltcEmpr + eiEmpr;
+
+    var tax = C.withholding({ gross: monthly * 12, dependents: opts.dependents || 1 });
+    var incomeTax = floor10(tax.decided / 12);
+    var localTax = floor10(incomeTax * 0.1);
+    var net = Math.max(0, monthly - empSum - incomeTax - localTax);
+
+    return {
+      monthly: monthly,
+      pensionBase: base,
+      pensionEmp: pensionEmp, pensionEmpr: pensionEmpr,
+      healthTotal: healthTotal, healthEmp: healthEmp, healthEmpr: healthEmpr,
+      ltcTotal: ltcEmp + ltcEmpr, ltcEmp: ltcEmp, ltcEmpr: ltcEmpr,
+      eiEmp: eiEmp, eiEmpr: eiEmpr,
+      empSum: empSum, emprSum: emprSum,
+      incomeTax: incomeTax, localTax: localTax,
+      net: net,
+      netRatio: monthly > 0 ? net / monthly : 0,
+      totalCost: monthly + emprSum,
+      pensionCapped: monthly > C.PENSION_MAX,
+      pensionFloored: monthly > 0 && monthly < C.PENSION_MIN
+    };
+  };
+
   /* ── 내보내기 ─────────────────────────────────────────── */
   root.GTCalc = C;
   if (typeof module !== 'undefined' && module.exports) module.exports = C;

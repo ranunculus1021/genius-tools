@@ -44,5 +44,22 @@ check('근로소득세액공제 한도 3,300만', C.laborCreditCap(33000000), 74
 check('근로소득세액공제 한도 5,000만', C.laborCreditCap(50000000), 660000);
 check('근로소득세액공제 한도 8,000만', C.laborCreditCap(80000000), 500000);
 
+console.log('\n[4대보험]');
+let i = C.insurance({ monthly: 3000000, dependents: 1 });
+check('월 300만 국민연금', i.pensionEmp, 142500);
+check('월 300만 건강보험', i.healthEmp, 107850);
+check('월 300만 장기요양', i.ltcEmp, 14170);
+check('월 300만 고용보험', i.eiEmp, 27000);
+check('월 300만 근로자 합계', i.empSum, 291520);
+check('월 300만 사업주 합계', i.emprSum, 299020);
+check('월 300만 소득세(월)', i.incomeTax, 101250);
+check('월 300만 지방소득세(월)', i.localTax, 10120);
+check('월 300만 실수령', i.net, 3000000 - 291520 - 101250 - 10120);
+i = C.insurance({ monthly: 8000000, dependents: 1 });
+check('월 800만 국민연금 상한 적용', i.pensionEmp, 313020);
+check('월 800만 건강보험', i.healthEmp, 287600);
+check('월 800만 장기요양', i.ltcEmp, 37790);
+check('월 800만 근로자 합계', i.empSum, 710410);
+
 console.log(`\n통과 ${pass} · 실패 ${fail}`);
 process.exit(fail ? 1 : 0);

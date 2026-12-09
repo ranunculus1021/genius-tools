@@ -609,6 +609,59 @@
     }
   }
 
+  /* ══════════════════════════════════════════
+     6. 4대보험료
+     ══════════════════════════════════════════ */
+  function calcInsurance() {
+    if (!$('#i-net') || !window.GTCalc) return;
+    var modeEl = $('input[name="i-mode"]:checked');
+    var mode = modeEl ? modeEl.value : 'month';
+    var pay = num($('#i-pay'));
+    var monthly = mode === 'year' ? pay / 12 : pay;
+    var dependents = Math.max(1, Math.round(num($('#i-dependents')) || 1));
+    var unit = document.getElementById('i-pay-unit');
+    if (unit) unit.textContent = mode === 'year' ? '원 / 년' : '원 / 월';
+
+    var r = window.GTCalc.insurance({ monthly: monthly, dependents: dependents });
+    setText('i-net', won(r.net));
+    setText('i-pension', won(r.pensionEmp));
+    setText('i-health', won(r.healthEmp));
+    setText('i-ltc', won(r.ltcEmp));
+    setText('i-ei', won(r.eiEmp));
+    setText('i-emp-sum', won(r.empSum));
+    setText('i-empr-pension', won(r.pensionEmpr));
+    setText('i-empr-health', won(r.healthEmpr));
+    setText('i-empr-ltc', won(r.ltcEmpr));
+    setText('i-empr-ei', won(r.eiEmpr));
+    setText('i-empr-sum', won(r.emprSum));
+    setText('i-base', won(r.pensionBase));
+    setText('i-deduct-sum', won(r.empSum + r.incomeTax + r.localTax));
+    setText('i-tax', won(r.incomeTax));
+    setText('i-local', won(r.localTax));
+    setText('i-net-ratio', pct(r.netRatio, 1));
+    setText('i-total-cost', won(r.totalCost));
+    setText('i-monthly', won(r.monthly));
+
+    var tag = $('#i-base-tag');
+    if (tag) {
+      tag.textContent = r.pensionCapped ? '상한 적용' : (r.pensionFloored ? '하한 적용' : '소득 그대로');
+      tag.className = 'tag' + (r.pensionCapped || r.pensionFloored ? ' gray' : '');
+    }
+    var note = $('#i-note');
+    if (note) {
+      if (r.monthly <= 0) {
+        note.className = 'notice';
+        note.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v5m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg><div>월 급여를 넣으면 근로자와 사업주 부담분이 나옵니다.</div>';
+      } else if (r.pensionCapped) {
+        note.className = 'notice';
+        note.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v5m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg><div>국민연금은 기준소득월액 상한 ' + won(window.GTCalc.PENSION_MAX) + '원까지만 부과합니다. 월 급여가 그보다 많아도 연금 보험료는 더 늘지 않습니다.</div>';
+      } else {
+        note.className = 'notice';
+        note.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><div>2026년 요율 기준입니다. 식대 같은 비과세 항목은 보험료 기준에서 빠지므로, 실제 공제액은 급여명세서의 과세 금액으로 다시 계산해야 합니다.</div>';
+      }
+    }
+  }
+
   /* ── 시작 ───────────────────────────────── */
   function main() {
     initTheme();
@@ -620,6 +673,7 @@
     if (page === 'price') calc = calcPrice;
     if (page === 'card') calc = calcCard;
     if (page === 'yearend') calc = calcYearend;
+    if (page === 'insurance') calc = calcInsurance;
     if (calc) {
       readParams();
       initShare(calc);
