@@ -729,7 +729,7 @@
     setText('w-month-pay', won(r.monthPay));
     setText('w-month-total', won(r.monthTotal));
     setText('w-day-hours', (Math.round(r.dayHours * 100) / 100).toLocaleString('ko-KR') + '시간');
-    setText('w-wage-ratio', r.wage > 0 ? pct(r.wageRatio, 0).replace('%', '') + '%' : '—');
+    setText('w-wage-ratio', r.wage > 0 ? pct(r.wageRatio, 0) : '—');
     setText('w-min-wage', won(r.minWage));
 
     var tag = $('#w-tag');

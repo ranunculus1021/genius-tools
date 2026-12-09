@@ -246,6 +246,7 @@
     var weeksPerMonth = 365 / 7 / 12; /* 4.3452주 */
     return {
       eligible: eligible,
+      wage: wage,
       paidHours: paidHours,
       pay: pay,
       dayHours: hours / days,
