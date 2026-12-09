@@ -82,5 +82,20 @@ check('1일 112,000 범위 안', j.applied === 'normal' ? 1 : 0, 1);
 j = C.jobseek({ mode: 'day', amount: 80000, years: 'lt1', age: 45, hours: 8 });
 check('1일 8만은 하한 적용', j.day, 66048);
 
+console.log('\n[주휴수당]');
+let w = C.weekly({ wage: 10320, hours: 15, days: 5 });
+check('시급 10,320 주 15시간 주휴수당', w.pay, 30960);
+check('시급 10,320 주 15시간 주휴시간', w.paidHours, 3);
+check('시급 10,320 주 15시간 월 환산', w.monthPay, Math.floor(30960 * 365 / 7 / 12));
+check('시급 10,320 주 15시간 이번 주 합계', w.weekTotal, 154800 + 30960);
+w = C.weekly({ wage: 12000, hours: 25, days: 4 });
+check('시급 12,000 주 25시간 주휴수당', w.pay, 60000);
+check('시급 12,000 주 25시간 하루 시간', w.dayHours, 6.25);
+w = C.weekly({ wage: 10320, hours: 40, days: 5 });
+check('주 40시간 주휴수당(8시간 상한)', w.pay, 82560);
+w = C.weekly({ wage: 10320, hours: 12, days: 3 });
+check('주 12시간은 15시간 미만', w.pay, 0);
+check('주 12시간 지급 대상 여부', w.eligible ? 1 : 0, 0);
+
 console.log(`\n통과 ${pass} · 실패 ${fail}`);
 process.exit(fail ? 1 : 0);

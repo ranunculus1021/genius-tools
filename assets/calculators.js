@@ -234,6 +234,31 @@
     };
   };
 
+  /* ── 주휴수당 ───────────────────────────────────────────
+     주 15시간 이상이면 주 40시간에 비례해 8시간까지. */
+  C.weekly = function (opts) {
+    var wage = Math.max(0, opts.wage || 0);
+    var hours = Math.max(0, opts.hours || 0);
+    var days = Math.max(1, Math.round(opts.days || 5));
+    var eligible = hours >= 15;
+    var paidHours = eligible ? Math.min(8, hours / 40 * 8) : 0;
+    var pay = Math.floor(paidHours * wage);
+    var weeksPerMonth = 365 / 7 / 12; /* 4.3452주 */
+    return {
+      eligible: eligible,
+      paidHours: paidHours,
+      pay: pay,
+      dayHours: hours / days,
+      weekWorkPay: Math.floor(hours * wage),
+      weekTotal: Math.floor(hours * wage) + pay,
+      monthPay: Math.floor(pay * weeksPerMonth),
+      monthTotal: Math.floor((hours + paidHours) * weeksPerMonth * wage),
+      monthHours: (hours + paidHours) * weeksPerMonth,
+      wageRatio: C.MIN_WAGE > 0 ? wage / C.MIN_WAGE : 0,
+      minWage: C.MIN_WAGE
+    };
+  };
+
   /* ── 내보내기 ─────────────────────────────────────────── */
   root.GTCalc = C;
   if (typeof module !== 'undefined' && module.exports) module.exports = C;

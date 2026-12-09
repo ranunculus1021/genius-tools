@@ -712,6 +712,45 @@
     }
   }
 
+  /* ══════════════════════════════════════════
+     8. 주휴수당
+     ══════════════════════════════════════════ */
+  function calcWeekly() {
+    if (!$('#w-pay') || !window.GTCalc) return;
+    var r = window.GTCalc.weekly({
+      wage: num($('#w-wage')),
+      hours: num($('#w-hours')),
+      days: num($('#w-days')) || 1
+    });
+    setText('w-pay', won(r.pay));
+    setText('w-hours-out', (Math.round(r.paidHours * 100) / 100).toLocaleString('ko-KR') + '시간');
+    setText('w-week-work', won(r.weekWorkPay));
+    setText('w-week-total', won(r.weekTotal));
+    setText('w-month-pay', won(r.monthPay));
+    setText('w-month-total', won(r.monthTotal));
+    setText('w-day-hours', (Math.round(r.dayHours * 100) / 100).toLocaleString('ko-KR') + '시간');
+    setText('w-wage-ratio', r.wage > 0 ? pct(r.wageRatio, 0).replace('%', '') + '%' : '—');
+    setText('w-min-wage', won(r.minWage));
+
+    var tag = $('#w-tag');
+    if (tag) {
+      tag.textContent = r.eligible ? '지급 대상' : '15시간 미만';
+      tag.className = 'tag' + (r.eligible ? '' : ' warn');
+    }
+    var note = $('#w-note');
+    if (note) {
+      if (!r.eligible) {
+        note.className = 'notice warn';
+        note.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg><div>4주 평균 1주 소정근로시간이 15시간 미만이면 주휴일 규정이 적용되지 않습니다. 주휴수당이 나오지 않습니다.</div>';
+      } else {
+        note.className = 'notice';
+        note.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><div>그 주의 소정근로일을 모두 나갔을 때 받는 금액입니다. 지각·조퇴는 결근으로 보지 않지만, 결근한 날이 있으면 그 주 주휴수당은 나오지 않습니다.</div>';
+      }
+    }
+    var warn = $('#w-wage-note');
+    if (warn) warn.style.display = (r.wage > 0 && r.wage < r.minWage) ? '' : 'none';
+  }
+
   /* ── 시작 ───────────────────────────────── */
   function main() {
     initTheme();
@@ -725,6 +764,7 @@
     if (page === 'yearend') calc = calcYearend;
     if (page === 'insurance') calc = calcInsurance;
     if (page === 'jobseek') calc = calcJobseek;
+    if (page === 'weekly') calc = calcWeekly;
     if (calc) {
       readParams();
       initShare(calc);
