@@ -71,7 +71,7 @@
   }
   renderUnit();
 
-  fetch('tests/fixtures.json').then(function (r) { return r.json(); }).then(function (data) {
+  fetch('tests/fixtures.json?v=' + Date.now()).then(function (r) { return r.json(); }).then(function (data) {
     var rows = [];
     data.cases.forEach(function (c, i) {
       var got, ok = false;
