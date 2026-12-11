@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>결제 확인 중 | 지니어스 툴즈 사주</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="saju.css">
+</head>
+<body class="saju-page">
+<main class="wrap" style="max-width:560px;padding-top:60px;">
+  <div class="sj-card" style="text-align:center;">
+    <h1 style="font-size:20px;margin:0 0 8px;" id="s-title">결제를 확인하고 있습니다</h1>
+    <p style="margin:0 0 16px;color:var(--muted);font-size:14px;" id="s-msg">창을 닫지 말고 잠시 기다려 주세요. 결제 승인까지 보통 3초 안에 끝납니다.</p>
+    <p id="s-actions" hidden><a class="btn-sj" href="./" style="display:inline-block;text-decoration:none;">사주 페이지로</a></p>
+  </div>
+</main>
+<script src="config.js"></script>
+<script>
+(function () {
+  var CFG = window.SAJU_CONFIG || {};
+  var qs = new URLSearchParams(location.search);
+  var paymentKey = qs.get('paymentKey'), orderId = qs.get('orderId'), amount = qs.get('amount');
+  var msg = document.getElementById('s-msg'), title = document.getElementById('s-title'), actions = document.getElementById('s-actions');
+
+  function fail(t) {
+    title.textContent = '결제를 마무리하지 못했습니다';
+    msg.textContent = t;
+    actions.hidden = false;
+  }
+
+  if (!paymentKey || !orderId || !amount) { fail('결제 정보가 없습니다. 사주 페이지에서 다시 시도해 주세요.'); return; }
+  if (!CFG.apiBase) { fail('결제 서버 주소가 설정되지 않았습니다. (프로토타입 상태)'); return; }
+
+  fetch(CFG.apiBase + '/api/toss/confirm', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ paymentKey: paymentKey, orderId: orderId, amount: Number(amount) })
+  }).then(function (r) {
+    return r.json().then(function (b) { return { ok: r.ok, body: b }; });
+  }).then(function (res) {
+    if (!res.ok || !res.body.token) throw new Error(res.body && res.body.message ? res.body.message : 'confirm failed');
+    try {
+      localStorage.setItem('saju-order-v1', JSON.stringify({ orderId: res.body.orderId, token: res.body.token, ts: Date.now() }));
+    } catch (e) {}
+    title.textContent = '결제가 끝났습니다';
+    msg.textContent = '풀이를 여는 중입니다.';
+    location.replace('./?order=' + encodeURIComponent(res.body.orderId) + '&token=' + encodeURIComponent(res.body.token));
+  }).catch(function (err) {
+    fail('결제 승인에 실패했습니다. 결제가 실제로 빠져나갔다면 고객센터(ranunculus1021@gmail.com)로 주문번호 ' + orderId + ' 를 보내 주세요. (' + (err.message || '') + ')');
+  });
+})();
+</script>
+</body>
+</html>

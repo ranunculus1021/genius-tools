@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>결제가 취소되었습니다 | 지니어스 툴즈 사주</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="saju.css">
+</head>
+<body class="saju-page">
+<main class="wrap" style="max-width:560px;padding-top:60px;">
+  <div class="sj-card" style="text-align:center;">
+    <h1 style="font-size:20px;margin:0 0 8px;">결제가 끝나지 않았습니다</h1>
+    <p style="margin:0 0 8px;color:var(--muted);font-size:14px;" id="f-msg">결제를 취소했거나 승인이 거절되었습니다. 돈이 빠져나가지 않았다면 다시 시도하면 됩니다.</p>
+    <p style="margin:0 0 18px;color:var(--muted);font-size:12.5px;" id="f-code"></p>
+    <a class="btn-sj" href="./" style="display:inline-block;text-decoration:none;">사주 페이지로 돌아가기</a>
+  </div>
+</main>
+<script>
+(function () {
+  var qs = new URLSearchParams(location.search);
+  var msg = qs.get('message'), code = qs.get('code'), orderId = qs.get('orderId');
+  if (msg) document.getElementById('f-msg').textContent = msg;
+  if (code || orderId) document.getElementById('f-code').textContent = (code ? code + ' · ' : '') + (orderId ? '주문번호 ' + orderId : '');
+})();
+</script>
+</body>
+</html>

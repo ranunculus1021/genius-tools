@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사주 엔진 검산 | 지니어스 툴즈 (내부용)</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  body { padding: 24px; }
+  .t-wrap { max-width: 900px; margin: 0 auto; }
+  .sum { font-size: 15px; font-weight: 800; padding: 12px 14px; border-radius: 10px; margin: 12px 0; }
+  .sum.ok { background: #e8f2ed; color: #0a5340; }
+  .sum.bad { background: #fbeeeb; color: #a63a2e; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 10px; }
+  th, td { border-bottom: 1px solid #e4e4de; padding: 6px 8px; text-align: left; vertical-align: top; }
+  .pass { color: #0a5340; font-weight: 700; }
+  .fail { color: #a63a2e; font-weight: 700; }
+  code { font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="t-wrap">
+  <h1 style="font-size:20px;margin:0;">사주 엔진 검산</h1>
+  <p style="color:#70777e;font-size:13px;margin:6px 0 0;">tests/fixtures.json의 기대값과 엔진 결과를 비교합니다. 기대값은 lunar_python 1.5.0에서 뽑고, 절입 경계는 한국천문연구원 입기 시각으로 확인했습니다.</p>
+  <div class="sum" id="sum">실행 중…</div>
+  <div id="unit"></div>
+  <table id="rows"><thead><tr><th>#</th><th>입력</th><th>기대</th><th>결과</th><th></th></tr></thead><tbody></tbody></table>
+</div>
+<script src="engine.js"></script>
+<script>
+(function () {
+  var E = window.SajuEngine;
+  var body = document.querySelector('#rows tbody');
+  var unit = document.getElementById('unit');
+  var pass = 0, fail = 0, lines = [];
+
+  function push(name, ok, detail) {
+    if (ok) pass++; else fail++;
+    lines.push({ name: name, ok: ok, detail: detail || '' });
+  }
+
+  // 단위 검산
+  try {
+    var c1 = E.compute({ year: 2003, month: 10, day: 21, hour: 12, minute: 0 });
+    push('일주 2003-10-21 = 丁卯', c1.pillars[2].gan === 3 && c1.pillars[2].zhi === 3, c1.ganji);
+    var c2 = E.compute({ year: 1996, month: 5, day: 12, hour: 14, minute: 30, trueSolar: true, lng: 126.978 });
+    push('진태양시 -32분 적용', c2.adjusted === -32 && c2.adjustedTime.minute === 58, JSON.stringify(c2.adjustedTime));
+    push('진태양시 결과 丙子 癸巳 己酉 辛未', c2.ganji === '丙子 癸巳 己酉 辛未', c2.ganji);
+    var c3 = E.compute({ year: 1999, month: 3, day: 3 });
+    push('시간 모름이면 3주', c3.pillars.length === 3, c3.ganji);
+    push('시간 모름이면 시주 null', c3.tenGods.hour === null, String(c3.tenGods.hour));
+    var c4 = E.compute({ year: 2027, month: 1, day: 1 });
+    push('입춘 전이면 연주 전년(丙午)', c4.ganji.split(' ')[0] === '丙午', c4.ganji);
+    var errOut = null;
+    try { E.compute({ year: 1910, month: 1, day: 1 }); } catch (e) { errOut = e.message; }
+    push('범위 밖 입력 거부', errOut === 'out_of_range', String(errOut));
+    var f = E.buildFree(c1);
+    push('무료 리포트 장 5개 이상', f.sections.length >= 5, String(f.sections.length));
+    push('미리보기 8장', f.teasers.length === 8, String(f.teasers.length));
+    push('가격 9,900', f.price.now === 9900, String(f.price.now));
+  } catch (e) {
+    push('단위 검산', false, e.message);
+  }
+
+  function renderUnit() {
+    unit.innerHTML = '<table><tbody>' + lines.map(function (l) {
+      return '<tr><td>' + l.name + '</td><td class="' + (l.ok ? 'pass' : 'fail') + '">' + (l.ok ? 'PASS' : 'FAIL') + '</td><td><code>' + (l.detail || '') + '</code></td></tr>';
+    }).join('') + '</tbody></table>';
+  }
+  renderUnit();
+
+  fetch('tests/fixtures.json').then(function (r) { return r.json(); }).then(function (data) {
+    var rows = [];
+    data.cases.forEach(function (c, i) {
+      var got, ok = false;
+      try {
+        var ch = E.compute(c['in']);
+        got = ch.ganji.split(' ');
+        ok = got.join(' ') === c.expect.join(' ');
+      } catch (e) { got = ['ERR:' + e.message]; }
+      if (ok) pass++; else fail++;
+      rows.push('<tr><td>' + (i + 1) + '</td><td><code>' + JSON.stringify(c['in']) + '</code>' + (c.note ? '<br><small>' + c.note + '</small>' : '') + '</td>' +
+        '<td><code>' + c.expect.join(' ') + '</code></td><td><code>' + (got ? got.join(' ') : '') + '</code></td>' +
+        '<td class="' + (ok ? 'pass' : 'fail') + '">' + (ok ? 'PASS' : 'FAIL') + '</td></tr>');
+    });
+    body.innerHTML = rows.join('');
+    var sum = document.getElementById('sum');
+    sum.className = 'sum ' + (fail === 0 ? 'ok' : 'bad');
+    sum.textContent = (fail === 0 ? '전체 통과' : '실패 ' + fail + '건') + ' · 통과 ' + pass + ' / ' + (pass + fail);
+    window.__sajuTest = { pass: pass, fail: fail };
+  }).catch(function (e) {
+    var sum = document.getElementById('sum');
+    sum.className = 'sum bad';
+    sum.textContent = 'fixtures.json을 불러오지 못했습니다: ' + e.message;
+    window.__sajuTest = { pass: pass, fail: fail + 1 };
+  });
+})();
+</script>
+</body>
+</html>
