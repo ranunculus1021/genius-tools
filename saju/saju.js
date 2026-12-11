@@ -468,18 +468,24 @@
 
   /* ── 유료 리포트 렌더 ───────────────────────── */
   function renderPaid(report, isSample) {
-    var name = (state.chart && state.chart.input.name) || report.name || '';
+    var name = (state.chart && state.chart.input.name) || report.name ||
+      (report.chart && (report.chart.name || (report.chart.input && report.chart.input.name))) || '';
     var head = '';
     if (isSample) head += '<span class="sample-tag">예시 화면 · 실제 구매자에게는 본인 사주로 생성됩니다</span>';
     head += '<p class="kicker">완본 · 아홉 장</p>';
     head += '<h2>' + (name ? esc(name) + ' 님의 사주' : '네 사주') + '</h2>';
     head += '<p class="one">' + esc(report.summary.one) + '</p>';
+    var meta = [];
+    if (report.chart && report.chart.ganji) meta.push(report.chart.ganji);
+    if (report.chart && report.chart.solar) meta.push(report.chart.solar.y + '년 ' + report.chart.solar.m + '월 ' + report.chart.solar.d + '일');
+    if (meta.length) head += '<p class="cover-meta">' + esc(meta.join(' · ')) + '</p>';
     head += '<div class="rule" aria-hidden="true"></div>';
     head += '<div class="summary-grid">' +
       '<div class="box"><b>강점</b>' + esc(report.summary.strong) + '</div>' +
       '<div class="box"><b>주의</b>' + esc(report.summary.caution) + '</div>' +
       '<div class="box"><b>한 해</b>' + esc(report.summary.year) + '</div>' +
       '</div>';
+    head += '<p class="cover-again"><a href="./">내 사주 새로 보기</a></p>';
     $('#paid-head').innerHTML = head;
 
     var body = report.chapters.map(function (ch) {

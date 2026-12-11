@@ -719,9 +719,12 @@ body.is-paid-view .paper-wrap { padding-top: 6px; }
   font-size: clamp(30px, 5vw, 46px); letter-spacing: -.05em; color: var(--paper-ink); line-height: 1.2;
 }
 .cover .one { margin: 0 auto; max-width: 560px; font-family: var(--prose); font-size: 17px; line-height: 1.9; color: var(--paper-ink-2); }
+.cover .cover-meta { margin: 12px 0 0; font-size: 12px; letter-spacing: .06em; color: var(--paper-muted); }
 .cover .rule { width: 46px; height: 1px; background: rgba(138, 31, 34, .5); margin: 26px auto; }
 .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 6px 0 34px; text-align: left; }
 .summary-grid .box { border: 1px solid var(--paper-line); background: rgba(255,255,255,.35); padding: 14px 16px; font-family: var(--prose); font-size: 13.5px; line-height: 1.7; color: var(--paper-ink-2); }
+.cover-again { margin: 18px 0 26px; font-size: 12px; }
+.cover-again a { color: var(--wine-2); }
 .summary-grid .box b { display: block; font-family: var(--ui); font-size: 10.5px; letter-spacing: .12em; color: var(--wine-2); margin-bottom: 6px; }
 @media (max-width: 620px) { .summary-grid { grid-template-columns: 1fr; } }
 .sample-tag {
