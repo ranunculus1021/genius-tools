@@ -369,6 +369,18 @@ body.saju-page {
   font-family: var(--ui); font-size: 16px; padding-right: 26px;
 }
 .field-note { margin: 7px 0 0; font-size: 11.5px; color: var(--paper-muted); line-height: 1.6; }
+.calendar-choice { margin: 0 0 8px; padding: 0; border: 0; }
+.calendar-choice legend { padding: 0; font-size: 12.5px; font-weight: 600; color: var(--paper-ink-2); }
+.calendar-choice label {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 44px; margin-right: 20px;
+  font-size: 14px; color: var(--paper-ink); cursor: pointer;
+}
+.calendar-choice input { width: 17px; height: 17px; margin: 0; accent-color: var(--wine-2); }
+.calendar-choice input:focus-visible { outline: 2px solid var(--wine-2); outline-offset: 3px; }
+.lunar-date-fields { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 12px; }
+.lunar-date-fields .line-field { min-width: 0; margin-bottom: 18px; }
+.lunar-conversion { margin: 6px 0 0; color: var(--wine-2); font-size: 14px; font-weight: 600; }
+.lunar-conversion:empty { margin: 0; }
 
 .tick {
   display: flex; gap: 10px; align-items: flex-start;

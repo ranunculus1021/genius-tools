@@ -9,7 +9,7 @@
  *   - 연주는 입춘, 월주는 12절(소한·입춘·경칩·청명·입하·망종·소서·입추·백로·한로·입동·대설) 기준
  *   - 일주는 23:00부터 다음 날로 넘어가는 조자시(早子時) 기준
  *   - 입력 시각은 한국 표준시(KST) 벽시계 시각. 과거 표준자오선 변경·서머타임은 보정하지 않음
- *   - 양력만 지원. 음력 생일은 양력으로 바꿔 입력해야 함
+ *   - 한국 음력(평달·윤달)은 KASI 월별 초하루·대소로 양력 생일을 구한 뒤 같은 절기·시각 규칙을 적용
  *
  * 이 파일에는 유료 리포트 본문이 없다. 유료 본문은 서버(worker)에서만 만든다.
  */
@@ -64,6 +64,79 @@
     var d = doy - Math.floor((153 * mp + 2) / 5) + 1;
     var m = mp + (mp < 10 ? 3 : -9);
     return { y: y + (m <= 2 ? 1 : 0), m: m, d: d };
+  }
+
+  // 한국천문연구원 음양력변환계산의 ‘특정 음력일 찾기’에서 받은 초하루와 월일수(2026-12-11).
+  // https://astro.kasi.re.kr/life/pageView/8 · https://www.data.go.kr/data/15012679/openapi.do
+  // /life/lunc/between?start_yyyy=1921&end_yyyy=2050&mm=01&dd=01&isLeap=0
+  // mm=01..12, isLeap=0(평달)/1(윤달). 한 행당 음력 한 해, S=29일, L=30일, 소문자=앞 평달의 윤달.
+  var LUNAR_FIRST_YEAR = 1921;
+  var LUNAR_YEARS = [
+    'LSLSSLSSLSLL', 'LSLLSsLSSLSLL', 'SLLSLSLSLSSL', 'LSLSLLSLSLSS', 'LSLLsLSLLSLSL', // 1921–1925
+    'SSLSLSLLSLLS', 'LSSLSLSLLSLL', 'SLsSLSSLLSLLL', 'SLSSLSSLSLLL', 'SLLSSLsSLSLLS', // 1926–1930
+    'LLLSSLSSLSLS', 'LLLSLSLSSLSL', 'SLLSLlSLSLSSL', 'SLSLLSLLSLSL', 'SSLSLSLLSLLS', // 1931–1935
+    'LSSlSLSLSLLLS', 'LSSLSSLSLLLS', 'LLSSLSSlSLLSL', 'LLSSLSSLSLSL', 'LLSLSLSSLSLS', // 1936–1940
+    'LLSLLSlSSLSLS', 'LSLLSLLSLSSL', 'SLSLSLLSLLSL', 'SSLSlSLSLLSLL', 'SSLSSLSLLLSL', // 1941–1945
+    'LSSLSSLSLLSL', 'LLsSLSSLSLSLL', 'LSLSLSSLSLSL', 'LLSLSLSsLSLSL', 'LSLLSLSSLSLS', // 1946–1950
+    'LSLLSLSLSLSL', 'SLSLSlLSLSLSL', 'SLSSLLSLLSLL', 'SSLSSLSLLSLL', 'LSSlSSLSLSLLL', // 1951–1955
+    'SLSLSSLSLSLL', 'LSLSLSSLsLSLL', 'SLLSLSSLSLSL', 'SLLSLSLSLSLS', 'LSLSLLsLSLSLS', // 1956–1960
+    'LSLSLSLLSLSL', 'SLSSLSLLSLLS', 'LSLSsLSLSLLLS', 'LSLSSLSLSLLL', 'SLSLSSLSSLLL', // 1961–1965
+    'SLLsLSSLSSLLS', 'LLSLLSSLSLSL', 'SLLSLSLsLSLSL', 'SLSLSLLSLSLS', 'LSSLLSLSLLSL', // 1966–1970
+    'SLSSLsLSLLLSL', 'SLSSLSLSLLLS', 'LSLSSLSSLLLS', 'LLSLsSLSSLLSL', 'LLSLSSLSSLSL', // 1971–1975
+    'LLSLSLSLsLSSL', 'LSLLSLSLSLSS', 'LLSLSLLSLSLS', 'LSSLSLlSLLSLS', 'LSSLSLSLLSLL', // 1976–1980
+    'SLSSLSSLLSLL', 'LSLSsLSSLLSLL', 'LSLSSLSSLSLL', 'LSLLSSLSSLsLL', 'SLLSLSLSSLSL', // 1981–1985
+    'SLLSLLSLSLSS', 'LSLLSLsLLSLSL', 'SSLSLSLLSLLS', 'LSSLSLSLLSLL', 'SLSSLsSLLSLLL', // 1986–1990
+    'SLSSLSSLSLLL', 'SLLSSLSSLSLL', 'SLLsLSLSSLSLS', 'LLLSLSLSSLSL', 'SLLSLLSLsLSSL', // 1991–1995
+    'SLSLLSLSLLSL', 'SSLSLSLLSLLS', 'LSSLSsLLSLLLS', 'LSSLSSLSLLLS', 'LLSSLSSLSLLS', // 1996–2000
+    'LLLSsLSSLSLSL', 'LLSLSLSSLSLS', 'LLSLLSLSSLSL', 'SLsLLSLSLSLSL', 'SLSLSLLSLLSS', // 2001–2005
+    'LSLSLSLsLLSLL', 'SSLSSLSLLLSL', 'LSSLSSLSLLSL', 'LLSSLsSLSLSLL', 'LSLSLSSLSLSL', // 2006–2010
+    'LSLLSLSSLSLS', 'LSLlLSLSSLSLS', 'LSLLSLSLSLSL', 'SLSLSLSLLsLSL', 'SLSSLSLLLSLS', // 2011–2015
+    'LSLSSLSLLSLL', 'SLSLSsLSLSLLL', 'SLSLSSLSLSLL', 'LSLSLSSLSLSL', 'LSLLsLSSLSLSL', // 2016–2020
+    'SLLSLSLSLSLS', 'LSLSLLSLSLSL', 'SLsLSLSLLSLSL', 'SLSSLSLLSLLS', 'LSLSSLsLSLLLS', // 2021–2025
+    'LSLSSLSLSLLL', 'SLSLSSLSSLLL', 'SLLSLsSLSSLLS', 'LLSLLSSLSSLL', 'SLSLLSLSLSLS', // 2026–2030
+    'LSLsLSLLSLSLS', 'LSSLSLLSLLSL', 'SLSSLSLSLLLsL', 'SLSSLSLSLLLS', 'LSLSSLSSLLSL', // 2031–2035
+    'LLSLSSlSSLLSL', 'LLSLSSLSSLSL', 'LLSLSLSLSSLS', 'LLSLLsLSLSLSS', 'LSLLSLLSLSLS', // 2036–2040
+    'LSSLSLLSLLSL', 'SLsSLSLSLLSLL', 'SLSSLSSLLSLL', 'LSLSSLSsLSLLL', 'LSLSSLSSLSLL', // 2041–2045
+    'LSLLSSLSSLSL', 'LSLLSlSLSSLSL', 'SLLSLLSLSLSS', 'LSLSLLSLLSLS', 'LSSlSLSLLSLL'  // 2046–2050
+  ];
+
+  function lunarMonthLength(code) {
+    return code.toUpperCase() === 'S' ? 29 : 30;
+  }
+
+  // 각 음력 해의 설날을 양력 절대일로 색인한다. 음력 1921년 1월 1일 = 양력 1921년 2월 8일.
+  var lunarNewYearDays = [];
+  var nextLunarYear = daysFromCivil(1921, 2, 8);
+  LUNAR_YEARS.forEach(function (months) {
+    lunarNewYearDays.push(nextLunarYear);
+    for (var i = 0; i < months.length; i++) nextLunarYear += lunarMonthLength(months[i]);
+  });
+
+  function lunarToSolar(year, month, day, isLeapMonth) {
+    var index = year - LUNAR_FIRST_YEAR;
+    if (!Number.isInteger(year) || index < 0 || index >= LUNAR_YEARS.length) {
+      throw new Error('lunar_out_of_range');
+    }
+    if (!Number.isInteger(month) || month < 1 || month > 12 ||
+        !Number.isInteger(day) || day < 1 || day > 30) throw new Error('bad_lunar_date');
+    if (isLeapMonth === undefined) isLeapMonth = false;
+    if (typeof isLeapMonth !== 'boolean') throw new Error('invalid_leap_month');
+    // KASI 서비스의 마지막 날짜는 양력 2050-12-31(음력 2050-11-18)이다.
+    if (year === 2050 && (month > 11 || (month === 11 && day > 18))) throw new Error('lunar_out_of_range');
+
+    var months = LUNAR_YEARS[index], start = lunarNewYearDays[index], number = 0;
+    for (var i = 0; i < months.length; i++) {
+      var code = months.charAt(i), leap = code === code.toLowerCase();
+      if (!leap) number++;
+      var length = lunarMonthLength(code);
+      if (number === month && leap === isLeapMonth) {
+        if (day > length) throw new Error('bad_lunar_date');
+        var solar = civilFromDays(start + day - 1);
+        return { year: solar.y, month: solar.m, day: solar.d };
+      }
+      start += length;
+    }
+    throw new Error('invalid_leap_month');
   }
 
   function shiftCivil(y, m, d, h, mi, delta) {
@@ -140,7 +213,9 @@
   var PA = { '0,9': 1, '9,0': 1, '1,4': 1, '4,1': 1, '2,11': 1, '11,2': 1, '3,6': 1, '6,3': 1, '5,8': 1, '8,5': 1, '7,10': 1, '10,7': 1 };
 
   function compute(o) {
-    var y = o.year, m = o.month, d = o.day;
+    var isLunar = o.calendar === 'lunar';
+    var birth = isLunar ? lunarToSolar(o.year, o.month, o.day, o.isLeapMonth) : o;
+    var y = birth.year, m = birth.month, d = birth.day;
     var hasTime = o.hour !== null && o.hour !== undefined && o.hour !== '';
     var h = hasTime ? Number(o.hour) : null;
     var mi = hasTime ? Number(o.minute || 0) : 0;
@@ -256,8 +331,8 @@
     seun.pa = pillars.filter(function (p) { return PA[p.zhi + ',' + seun.zhi]; }).map(function (p) { return p.label; });
 
     var dayIdxPos = 2;
-    return {
-      input: { name: o.name || '', gender: o.gender || 'none', year: o.year, month: o.month, day: o.day, hour: hasTime ? Number(o.hour) : null, minute: hasTime ? Number(o.minute || 0) : 0, lng: typeof lng === 'number' ? lng : null, trueSolar: !!o.trueSolar },
+    var chart = {
+      input: { name: o.name || '', gender: o.gender || 'none', year: birth.year, month: birth.month, day: birth.day, hour: hasTime ? Number(o.hour) : null, minute: hasTime ? Number(o.minute || 0) : 0, lng: typeof lng === 'number' ? lng : null, trueSolar: !!o.trueSolar },
       adjusted: adjust,
       adjustedTime: hasTime ? { y: y, m: m, d: d, hour: h, minute: mi } : null,
       hasTime: hasTime,
@@ -278,6 +353,10 @@
       animal: ZHI_ANIMAL[yearZhi],
       _dayIdxPos: dayIdxPos
     };
+    if (isLunar) {
+      chart.inputLunar = { year: o.year, month: o.month, day: o.day, isLeapMonth: o.isLeapMonth === true };
+    }
+    return chart;
   }
 
   /* ── 무료 리포트 ───────────────────────────────────────────── */
@@ -462,8 +541,9 @@
   }
 
   var api = {
-    VERSION: '1.0.0',
+    VERSION: '1.1.0',
     compute: compute,
+    lunarToSolar: lunarToSolar,
     buildFree: buildFree,
     tenGod: tenGod,
     twelveStage: twelveStage,

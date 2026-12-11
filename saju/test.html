@@ -23,12 +23,13 @@
 <body>
 <div class="t-wrap">
   <h1 style="font-size:20px;margin:0;">사주 엔진 검산</h1>
-  <p style="color:#70777e;font-size:13px;margin:6px 0 0;">tests/fixtures.json의 기대값과 엔진 결과를 비교합니다. 기대값은 lunar_python 1.5.0에서 뽑고, 절입 경계는 한국천문연구원 입기 시각으로 확인했습니다.</p>
+  <p style="color:#70777e;font-size:13px;margin:6px 0 0;">간지는 lunar_python 1.5.0의 기대값과 비교합니다. 절입 경계와 음력 생일의 양력 환산일은 한국천문연구원 자료로 확인합니다.</p>
   <div class="sum" id="sum">실행 중…</div>
   <div id="unit"></div>
   <table id="rows"><thead><tr><th>#</th><th>입력</th><th>기대</th><th>결과</th><th></th></tr></thead><tbody></tbody></table>
 </div>
-<script src="engine.js"></script>
+<script src="engine.js?v=9"></script>
+<script src="tests/lunar.js"></script>
 <script>
 (function () {
   var E = window.SajuEngine;
@@ -63,6 +64,8 @@
   } catch (e) {
     push('단위 검산', false, e.message);
   }
+
+  testLunarCalendar(E, push);
 
   function renderUnit() {
     unit.innerHTML = '<table><tbody>' + lines.map(function (l) {

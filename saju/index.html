@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600;700;800&family=Gowun+Batang:wght@400;700&display=swap">
 <link rel="stylesheet" href="../assets/style.css">
-<link rel="stylesheet" href="saju.css?v=8">
+<link rel="stylesheet" href="saju.css?v=9">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -139,10 +139,37 @@
               <label for="f-name">이름 <span>비워도 됩니다</span></label>
               <input id="f-name" type="text" placeholder="리포트에 표시할 이름" maxlength="20">
             </div>
-            <div class="line-field">
-              <label for="f-birth">생년월일 <span>양력</span></label>
+            <fieldset class="calendar-choice">
+              <legend>생일 기준</legend>
+              <label><input type="radio" id="calendar-solar" name="calendar" value="solar" checked> 양력</label>
+              <label><input type="radio" id="calendar-lunar" name="calendar" value="lunar"> 음력</label>
+            </fieldset>
+            <div class="line-field" id="solar-fields">
+              <label for="f-birth">양력 생년월일</label>
               <input id="f-birth" type="date" min="1925-01-10" max="2095-12-31" required>
-              <p class="field-note">음력 생일은 양력으로 바꿔 넣어 주세요.</p>
+            </div>
+            <div id="lunar-fields" hidden>
+              <div class="lunar-date-fields" role="group" aria-label="음력 생년월일">
+                <div class="line-field">
+                  <label for="lunar-year">음력 연도</label>
+                  <input id="lunar-year" type="text" inputmode="numeric" maxlength="4" placeholder="연도 4자리">
+                </div>
+                <div class="line-field">
+                  <label for="lunar-month">음력 월</label>
+                  <select id="lunar-month"><option value="">월 선택</option></select>
+                </div>
+                <div class="line-field">
+                  <label for="lunar-day">음력 일</label>
+                  <select id="lunar-day"><option value="">일 선택</option></select>
+                </div>
+              </div>
+              <fieldset class="calendar-choice">
+                <legend>음력 달 구분</legend>
+                <label><input type="radio" id="leap-no" name="lunar-kind" value="regular" checked> 평달</label>
+                <label><input type="radio" id="leap-yes" name="lunar-kind" value="leap"> 윤달</label>
+              </fieldset>
+              <p class="field-note">음력 1921년 1월 1일~2050년 11월 18일을 입력할 수 있습니다.</p>
+              <p class="lunar-conversion" id="lunar-conversion" role="status"></p>
             </div>
           </div>
         </section>
@@ -356,7 +383,7 @@
         </details>
         <details>
           <summary>음력 생일인데 그대로 넣어도 되나요?</summary>
-          <p>양력만 계산합니다. 음력 생일은 양력으로 바꿔 넣어 주세요.</p>
+          <p>의뢰서에서 음력을 고른 뒤 생년월일과 평달·윤달을 입력하세요. 한국천문연구원 기준으로 바꾼 양력 날짜를 확인하고 풀이를 펼칠 수 있습니다.</p>
         </details>
         <details>
           <summary>결제한 풀이는 다시 볼 수 있나요?</summary>
@@ -459,8 +486,8 @@
   </div>
 </div>
 
-<script src="engine.js?v=8"></script>
+<script src="engine.js?v=9"></script>
 <script src="config.js?v=7"></script>
-<script src="saju.js?v=9"></script>
+<script src="saju.js?v=10"></script>
 </body>
 </html>

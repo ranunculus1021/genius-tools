@@ -47,15 +47,56 @@
     }
   }
 
-  function validDate() {
-    var v = $('#f-birth').value;
-    if (!v) return '생년월일을 넣어 주세요.';
-    var p = v.split('-').map(Number);
-    if (p[0] < 1925 || p[0] > 2095) return '1925년부터 2095년 사이 생년월일만 계산할 수 있습니다.';
-    var d = new Date(p[0], p[1] - 1, p[2]);
-    if (d.getFullYear() !== p[0] || d.getMonth() !== p[1] - 1 || d.getDate() !== p[2]) return '생년월일을 다시 확인해 주세요.';
-    return null;
+  var lunarMode = $('#calendar-lunar'), lunarFields = $('#lunar-fields');
+  var lunarYear = $('#lunar-year'), lunarMonth = $('#lunar-month'), lunarDay = $('#lunar-day');
+  for (var month = 1; month <= 12; month++) lunarMonth.add(new Option(month + '월', month));
+  for (var day = 1; day <= 30; day++) lunarDay.add(new Option(day + '일', day));
+
+  function dateText(date) {
+    return date.year + '년 ' + date.month + '월 ' + date.day + '일';
   }
+
+  function lunarText(date) {
+    return '음력 ' + dateText(date) + (date.isLeapMonth ? ' (윤달)' : ' (평달)');
+  }
+
+  function readBirth() {
+    if (lunarMode.checked) {
+      if (!/^\d{4}$/.test(lunarYear.value) || !lunarMonth.value || !lunarDay.value) {
+        return { error: '음력 연도 네 자리와 월, 일을 모두 입력해 주세요.' };
+      }
+      var lunar = {
+        calendar: 'lunar', year: Number(lunarYear.value), month: Number(lunarMonth.value),
+        day: Number(lunarDay.value), isLeapMonth: $('#leap-yes').checked
+      };
+      try {
+        return { input: lunar, solar: E.lunarToSolar(lunar.year, lunar.month, lunar.day, lunar.isLeapMonth) };
+      } catch (e) {
+        if (e.message === 'lunar_out_of_range') return { error: '음력 1921년 1월 1일부터 2050년 11월 18일까지 입력해 주세요.' };
+        if (e.message === 'invalid_leap_month') return { error: lunar.year + '년 음력 ' + lunar.month + '월에는 윤달이 없습니다. 평달인지, 또는 다른 달인지 확인해 주세요.' };
+        if (e.message === 'bad_lunar_date') return { error: '해당 음력 달에는 입력한 날짜가 없습니다. 생일의 일을 확인해 주세요.' };
+        return { error: '음력 날짜를 환산하지 못했습니다. 화면을 새로고침한 뒤 다시 시도해 주세요.' };
+      }
+    }
+    var v = $('#f-birth').value;
+    if (!v) return { error: '생년월일을 넣어 주세요.' };
+    var p = v.split('-').map(Number);
+    if (p[0] < 1925 || p[0] > 2095) return { error: '1925년부터 2095년 사이 양력 생년월일을 입력해 주세요.' };
+    var solar = { year: p[0], month: p[1], day: p[2] };
+    return { input: solar, solar: solar };
+  }
+
+  function updateBirthFields() {
+    $('#solar-fields').hidden = lunarMode.checked;
+    lunarFields.hidden = !lunarMode.checked;
+    var birth = readBirth();
+    $('#lunar-conversion').textContent = lunarMode.checked && !birth.error ? '환산한 양력 생일 · ' + dateText(birth.solar) : '';
+    showError(null);
+  }
+  $$('#calendar-solar, #calendar-lunar').forEach(function (radio) { radio.addEventListener('change', updateBirthFields); });
+  lunarFields.addEventListener('input', updateBirthFields);
+  $('#f-birth').addEventListener('input', updateBirthFields);
+  updateBirthFields();
 
   function validTime() {
     if ($('#f-notime').checked) return null;
@@ -68,7 +109,7 @@
   }
 
   function goNext() {
-    var err = state.step === 1 ? validDate() : state.step === 2 ? validTime() : null;
+    var err = state.step === 1 ? readBirth().error : state.step === 2 ? validTime() : null;
     if (err) { showError(err); return; }
     if (state.step < totalSteps) showStep(state.step + 1, true);
   }
@@ -76,7 +117,7 @@
   btnNext.addEventListener('click', goNext);
   btnPrev.addEventListener('click', function () { showStep(state.step - 1, true); });
   form.addEventListener('keydown', function (ev) {
-    if (ev.key !== 'Enter' || ev.target.tagName === 'TEXTAREA') return;
+    if (ev.key !== 'Enter' || ev.target.tagName === 'TEXTAREA' || ev.target.tagName === 'SELECT') return;
     if (state.step < totalSteps) { ev.preventDefault(); goNext(); }
   });
 
@@ -94,17 +135,15 @@
     timeInput.closest('.line-field').classList.toggle('is-off', noTime.checked);
   });
 
-  $('#f-birth').addEventListener('change', function () { if (state.step === totalSteps) buildSummary(); });
   timeInput.addEventListener('input', function () { if (state.step === totalSteps) buildSummary(); });
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
 
   function buildSummary() {
     var el = $('#wiz-summary');
-    var v = $('#f-birth').value;
-    if (!v) { el.hidden = true; return; }
-    var p = v.split('-').map(Number);
-    var parts = [p[0] + '년 ' + p[1] + '월 ' + p[2] + '일'];
+    var birth = readBirth();
+    if (birth.error) { el.hidden = true; return; }
+    var parts = [(lunarMode.checked ? lunarText(birth.input) + ' → ' : '') + '양력 ' + dateText(birth.solar)];
     if (noTime.checked) parts.push('시간 모름');
     else {
       var m = timeInput.value.replace(/\s/g, '').match(/^(\d{1,2}):?(\d{2})$/);
@@ -119,11 +158,9 @@
   }
 
   function readForm() {
-    var dateVal = $('#f-birth').value;
-    if (!dateVal) return fail('생년월일을 넣어 주세요.');
-    if (!isFinite(new Date(dateVal).getTime())) return fail('생년월일을 다시 확인해 주세요.');
+    var birth = readBirth();
+    if (birth.error) return fail(birth.error);
     if (!$('#f-agree').checked) return fail('계산 처리를 위한 동의에 체크해 주세요.');
-    var parts = dateVal.split('-').map(Number);
     var hour = null, minute = 0;
     if (!noTime.checked) {
       var raw = timeInput.value.replace(/\s/g, '').replace(/[^0-9:]/g, '');
@@ -132,14 +169,13 @@
       hour = Number(m[1]); minute = Number(m[2]);
       if (hour > 23 || minute > 59) return fail('시간을 다시 확인해 주세요. 0시부터 23시 59분 사이입니다.');
     }
-    return {
+    return Object.assign({}, birth.input, {
       name: $('#f-name').value.trim(),
-      year: parts[0], month: parts[1], day: parts[2],
       hour: hour, minute: minute,
       gender: state.gender,
       lng: parseFloat($('#f-place').value),
       trueSolar: $('#f-truesolar').checked && hour !== null
-    };
+    });
     function fail(msg) { showError(msg); return null; }
   }
 
@@ -232,12 +268,14 @@
     $('#pillars').innerHTML = html;
 
     var meta = [];
-    meta.push('<b>' + chart.solar.y + '년 ' + chart.solar.m + '월 ' + chart.solar.d + '일</b>' +
+    meta.push((chart.inputLunar ? lunarText(chart.inputLunar) + ' → ' : '') + '<b>양력 ' + dateText(chart.input) + '</b>' +
       (chart.hasTime ? ' ' + pad2(chart.input.hour) + ':' + pad2(chart.input.minute) : ' 시간 모름'));
     if (chart.adjusted) {
       var a = chart.adjustedTime;
+      var adjustedDay = a.y !== chart.input.year || a.m !== chart.input.month || a.d !== chart.input.day
+        ? a.y + '년 ' + a.m + '월 ' + a.d + '일 ' : '';
       meta.push('<span class="adj">진태양시 ' + (chart.adjusted > 0 ? '+' : '') + chart.adjusted + '분 → ' +
-        pad2(a.hour) + ':' + pad2(a.minute) + '</span>');
+        adjustedDay + pad2(a.hour) + ':' + pad2(a.minute) + '</span>');
     }
     meta.push(chart.jie.name + ' 이후 절기 기준');
     $('#chart-meta').innerHTML = meta.join(' · ');
