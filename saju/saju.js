@@ -366,16 +366,25 @@
 
   /* ── 결제 시트 ─────────────────────────────── */
   var modal = $('#pay-modal');
+  var payButton = $('#btn-pay');
+  var paymentConfigured = Boolean((CFG.apiBase || '').trim() && (CFG.tossClientKey || '').trim());
+
+  function updatePayButton() {
+    payButton.disabled = !paymentConfigured || !agreeOk();
+  }
+
   function openModal() {
     if (!state.chart) return;
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
     $('#order-name').textContent = state.chart.input.name ? state.chart.input.name + ' 님의 사주' : '내 사주';
-    var live = CFG.tossClientKey && CFG.apiBase;
-    $('#pay-demo').hidden = !!live;
-    $('#btn-pay').disabled = true;
+    $('#pay-demo').hidden = paymentConfigured;
+    updatePayButton();
+    if (!paymentConfigured) {
+      $('#pay-note').textContent = '결제 연동 준비 중입니다. 지금은 예시 리포트를 볼 수 있습니다.';
+    }
     setTimeout(function () { $('#agree-refund').focus(); }, 60);
-    if (live) initToss();
+    if (paymentConfigured) initToss();
   }
   function closeModal() {
     modal.hidden = true;
@@ -390,7 +399,7 @@
     return $('#agree-refund').checked && $('#agree-adult').checked && $('#agree-privacy').checked;
   }
   ['#agree-refund', '#agree-adult', '#agree-privacy'].forEach(function (sel) {
-    $(sel).addEventListener('change', function () { $('#btn-pay').disabled = !agreeOk(); });
+    $(sel).addEventListener('change', updatePayButton);
   });
 
   function loadScript(src) {
@@ -415,8 +424,8 @@
     });
   }
 
-  $('#btn-pay').addEventListener('click', async function () {
-    if (!agreeOk()) return;
+  payButton.addEventListener('click', async function () {
+    if (!paymentConfigured || !agreeOk()) return;
     var btn = this;
     btn.disabled = true;
     btn.textContent = '주문 만드는 중...';
