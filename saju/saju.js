@@ -54,10 +54,12 @@
     var parts = dateVal.split('-').map(Number);
     var hour = null, minute = 0;
     if (!noTime.checked) {
-      var t = timeInput.value;
-      if (!t) return fail('태어난 시간을 넣거나 "시간을 몰라요"를 체크해 주세요.');
-      var hm = t.split(':').map(Number);
-      hour = hm[0]; minute = hm[1] || 0;
+      var raw = timeInput.value.replace(/\s/g, '').replace(/[^0-9:]/g, '');
+      if (!raw) return fail('태어난 시간을 넣거나 "시간을 몰라요"를 체크해 주세요.');
+      var m = raw.match(/^(\d{1,2}):?(\d{2})$/);
+      if (!m) return fail('시간은 14:30처럼 넣어 주세요.');
+      hour = Number(m[1]); minute = Number(m[2]);
+      if (hour > 23 || minute > 59) return fail('시간을 다시 확인해 주세요. 0시부터 23시 59분 사이입니다.');
     }
     return {
       name: $('#f-name').value.trim(),
