@@ -58,7 +58,7 @@
     push('범위 밖 입력 거부', errOut === 'out_of_range', String(errOut));
     var f = E.buildFree(c1);
     push('무료 리포트 장 5개 이상', f.sections.length >= 5, String(f.sections.length));
-    push('미리보기 8장', f.teasers.length === 8, String(f.teasers.length));
+    push('미리보기 9장', f.teasers.length === 9, String(f.teasers.length));
     push('가격 9,900', f.price.now === 9900, String(f.price.now));
   } catch (e) {
     push('단위 검산', false, e.message);

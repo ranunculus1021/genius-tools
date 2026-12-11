@@ -448,7 +448,8 @@
       { no: 5, title: '3년 안에 뜨는 일은 따로 있다', teaser: '월지의 ' + chart.zhiTenGods.month + '이 사회에서 네가 보이는 방식입니다.', adult: false },
       { no: 6, title: '2027년에 하면 안 되는 선택', teaser: rels.length ? '2027년 세운과 ' + rels.join('·') + '이 걸립니다.' : '2027년에 조심할 자리는 사람이 아니라 타이밍입니다.', adult: false },
       { no: 7, title: '2027, 2028, 2029에 벌어지는 일', teaser: '3년 중 판이 바뀌는 해는 2027년입니다.', adult: false },
-      { no: 8, title: '여덟 글자를 하나씩 읽으면', teaser: '네 자리가 각각 다른 인생 구간을 맡고 있습니다.', adult: false }
+      { no: 8, title: '여덟 글자를 하나씩 읽으면', teaser: '네 자리가 각각 다른 인생 구간을 맡고 있습니다.', adult: false },
+      { no: 9, title: '이번 달에 할 것 하나, 그만둘 것 하나', teaser: '당장 손에 잡히는 한 가지만 짚어 줍니다.', adult: false }
     ];
 
     return {

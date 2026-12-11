@@ -7,15 +7,16 @@
 
 | 파일 | 역할 |
 | --- | --- |
-| `index.html` | 입력 폼, 무료 리포트, 잠금 영역, 결제 시트 |
-| `saju.css` | 이 페이지 전용 스타일 (공통 `assets/style.css` 위에 얹음) |
+| `index.html` | 히어로, 말풍선 인트로, 3단 입력, 무료 리포트, 잠금 영역, 결제 시트 |
+| `saju.css` | 이 페이지 전용 스타일 · 먹빛 밤 + 한지 리포트 (공통 `assets/style.css` 위에 얹음) |
+| `assets/` | 청하 아씨·묵현 도령 일러스트 4장 (webp) |
 | `engine.js` | 만세력 계산 + 무료 리포트 문장. **유료 본문 없음** |
 | `saju.js` | 화면 조립, 결제 요청, 유료 리포트 렌더 |
 | `config.js` | API 주소와 토스페이먼츠 클라이언트 키 |
 | `success.html` / `fail.html` | 토스 결제 리다이렉트 처리 |
 | `policy.html` | 이용약관·환불·개인정보·청소년보호 |
 | `test.html` | 엔진 검산 페이지 (noindex) |
-| `tests/fixtures.json` | 검산용 기대값 66건 |
+| `tests/fixtures.json` | 검산용 기대값 66건 (절기·단위 포함 76검산) |
 | `sample-report.json` | 결제 연동 전에 보여 주는 예시 리포트 1건 |
 
 ## 계산 규칙
