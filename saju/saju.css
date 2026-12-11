@@ -490,14 +490,14 @@ body.saju-page {
 /* 원국 */
 .pillars-card { padding: 26px 22px 22px; }
 .pillar-wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-.pillar-col { text-align: center; }
+.pillar-col { text-align: center; display: flex; flex-direction: column; }
 .pillar-col .cap {
   font-size: 11px; color: var(--paper-muted); letter-spacing: .12em; margin-bottom: 8px;
 }
 .pillar-col .cap b { color: var(--wine-2); font-weight: 700; letter-spacing: .02em; }
 .pillar-box {
   position: relative; border: 1px solid var(--paper-line); border-radius: 2px;
-  background: #fffdf7; padding: 14px 4px 12px; overflow: hidden;
+  background: #fffdf7; padding: 14px 4px 12px; overflow: hidden; flex: 1;
 }
 .pillar-box::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--el, transparent); }
 .pillar-char {
