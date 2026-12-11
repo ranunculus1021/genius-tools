@@ -118,7 +118,7 @@
         '<div class="cap">' + p.label + (key === 'day' ? ' <b>나</b>' : '') + '</div>' +
         '<div class="pillar-box ' + gEl + '">' +
           '<div class="pillar-char">' + D.GAN[p.gan] + '<span class="ko">' + D.GAN_KO[p.gan] + '</span></div>' +
-          '<div class="pillar-char zhi ' + zEl + '" style="color:inherit">' + D.ZHI[p.zhi] + '<span class="ko">' + D.ZHI_KO[p.zhi] + '</span></div>' +
+          '<div class="pillar-char zhi ' + zEl + '">' + D.ZHI[p.zhi] + '<span class="ko">' + D.ZHI_KO[p.zhi] + '</span></div>' +
           '<div class="pillar-god">' + (god === '일간' ? '일간' : god) + '</div>' +
         '</div></div>';
     });
