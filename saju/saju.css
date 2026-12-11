@@ -151,13 +151,13 @@ body.saju-page { background: var(--bg); }
 .sj-tag.hot { border-color: rgba(168,52,42,.4); color: var(--saju-red-deep); background: rgba(168,52,42,.06); }
 
 /* ── 잠금 영역 ───────────────────────────── */
-.sj-lock { margin: 34px 0 0; }
+.sj-lock { margin: 34px 0 0; padding-bottom: 18px; }
 .sj-lock-head { text-align: center; margin-bottom: 18px; }
 .sj-lock-head .k { font-size: 12px; letter-spacing: .14em; color: var(--saju-red); font-weight: 700; }
 .sj-lock-head h2 { margin: 8px 0 6px; font-size: clamp(21px, 4vw, 27px); letter-spacing: -.03em; line-height: 1.4; }
 .sj-lock-head p { margin: 0; color: var(--muted); font-size: 14px; }
 
-.chapter-list { display: grid; gap: 12px; }
+.chapter-list { display: grid; gap: 12px; padding-bottom: 96px; }
 .chapter {
   position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
   padding: 18px 18px 16px; overflow: hidden;
@@ -169,11 +169,11 @@ body.saju-page { background: var(--bg); }
   display: inline-block; margin-left: 6px; font-size: 10.5px; font-weight: 800; color: #fff;
   background: var(--saju-red); border-radius: 4px; padding: 1px 5px; vertical-align: 2px; letter-spacing: .04em;
 }
-.blur-lines { margin-top: 12px; display: grid; gap: 7px; }
+.blur-lines { margin-top: 12px; display: grid; gap: 8px; padding-bottom: 6px; }
 .blur-line {
-  height: 12px; border-radius: 4px;
-  background: linear-gradient(90deg, var(--ink-2), var(--ink-2));
-  opacity: .22; filter: blur(3.2px);
+  height: 13px; border-radius: 2px;
+  background-image: repeating-linear-gradient(90deg, var(--ink-2) 0 7px, transparent 7px 12px);
+  opacity: .45; filter: blur(2.1px);
   user-select: none; pointer-events: none;
 }
 .blur-line.short { width: 62%; }
