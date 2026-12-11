@@ -130,8 +130,8 @@ body.saju-page { background: var(--bg); }
 .ohaeng-row { display: grid; grid-template-columns: 54px 1fr 56px; gap: 10px; align-items: center; font-size: 13px; }
 .ohaeng-row .nm { font-weight: 700; }
 .ohaeng-row .nm small { font-weight: 500; color: var(--muted); margin-left: 3px; }
-.ohaeng-track { height: 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; }
-.ohaeng-fill { height: 100%; border-radius: 999px; }
+.ohaeng-track { display: block; height: 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; }
+.ohaeng-fill { display: block; height: 100%; border-radius: 999px; }
 .ohaeng-row .pct { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* 일간 */
