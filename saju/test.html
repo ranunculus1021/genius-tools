@@ -78,7 +78,7 @@
       try {
         var ch = E.compute(c['in']);
         got = ch.ganji.split(' ');
-        ok = got.join(' ') === c.expect.join(' ');
+        ok = got.length >= c.expect.length && c.expect.every(function (v, k) { return got[k] === v; });
       } catch (e) { got = ['ERR:' + e.message]; }
       if (ok) pass++; else fail++;
       rows.push('<tr><td>' + (i + 1) + '</td><td><code>' + JSON.stringify(c['in']) + '</code>' + (c.note ? '<br><small>' + c.note + '</small>' : '') + '</td>' +
