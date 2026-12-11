@@ -86,9 +86,15 @@ body.saju-page { background: var(--bg); }
 .sj-actions { display: flex; gap: 10px; align-items: center; margin-top: 18px; flex-wrap: wrap; }
 .btn-sj {
   appearance: none; border: 0; border-radius: 12px; padding: 14px 22px; font: inherit; font-weight: 700;
-  background: var(--ink); color: #fff; cursor: pointer; letter-spacing: -.02em;
+  background: #14171a; color: #fff; cursor: pointer; letter-spacing: -.02em;
 }
 .btn-sj:hover { background: #000; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .btn-sj { background: #eef0ee; color: #111312; }
+  :root:not([data-theme="light"]) .btn-sj:hover { background: #fff; }
+}
+:root[data-theme="dark"] .btn-sj { background: #eef0ee; color: #111312; }
+:root[data-theme="dark"] .btn-sj:hover { background: #fff; }
 .btn-sj:disabled { opacity: .45; cursor: not-allowed; }
 .btn-sj.ghost { background: transparent; color: var(--ink-2); border: 1px solid var(--line-strong); font-weight: 600; }
 .sj-error { color: var(--danger); font-size: 13px; margin: 10px 0 0; }

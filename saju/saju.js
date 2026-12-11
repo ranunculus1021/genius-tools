@@ -209,7 +209,7 @@
     if (!state.chart) return;
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
-    $('#order-name').textContent = (state.chart.input.name || '내') + ' 사주 전체 풀이';
+    $('#order-name').textContent = (state.chart.input.name ? state.chart.input.name + ' 님' : '내') + ' 사주 전체 풀이';
     var live = CFG.tossClientKey && CFG.apiBase;
     $('#pay-demo').hidden = !!live;
     $('#btn-pay').disabled = true;
