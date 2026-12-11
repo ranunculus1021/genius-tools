@@ -296,7 +296,7 @@
 
   /* ── 예시 리포트 (연동 전 데모) ─────────── */
   $('#btn-sample').addEventListener('click', function () {
-    fetch('sample-report.json').then(function (r) { return r.json(); }).then(function (sample) {
+    fetch('sample-report.json?v=' + Date.now()).then(function (r) { return r.json(); }).then(function (sample) {
       closeModal();
       renderPaid(sample, true);
     }).catch(function () {
@@ -349,6 +349,12 @@
 
   function restore() {
     var qs = new URLSearchParams(location.search);
+    if (qs.get('sample') === '1') {
+      fetch('sample-report.json?v=' + Date.now()).then(function (r) { return r.json(); }).then(function (sample) {
+        renderPaid(sample, true);
+      }).catch(function () {});
+      return;
+    }
     var orderId = qs.get('order'), token = qs.get('token');
     if (!orderId || !token) {
       var saved = loadOrder();
